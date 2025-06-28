@@ -1,0 +1,32 @@
+:global(.status-dropdown .ant-checkbox + span) {
+  color: #344054;
+  font-size: 14px;
+}
+.popup {
+  width: 107px;
+  height: 84px;
+  background-color: white;
+}
+.error_div {
+  border-radius: 8px;
+  width: 40%;
+  max-width: 350px;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px;
+  background-color: #f04438;
+  color: #ffffff;
+  p {
+    width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 22px;
+    font-weight: 500;
+  }
+  img {
+    margin-top: 2px;
+    cursor: pointer;
+  }
+}

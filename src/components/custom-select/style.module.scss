@@ -1,0 +1,30 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+
+  label {
+    color: #344054;
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .error_message {
+    font-size: 14px;
+    color: #eb5757;
+  }
+
+  .info {
+    font-size: 14px;
+    color: #475467;
+  }
+}
+
+.error {
+  border: 1px solid #eb5757 !important;
+}
+
+.active {
+  border: 1px solid #ff8300 !important;
+}

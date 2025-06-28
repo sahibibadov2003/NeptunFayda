@@ -1,0 +1,67 @@
+.sidebar {
+  grid-area: sidebar;
+  background-color: #800000;
+  z-index: 2;
+  border-right: 1px solid #eaecf0;
+  height: 100vh;
+
+  > img {
+    width: 215px;
+    height: 39px;
+    display: block;
+    margin: 32px auto 20px auto;
+  }
+
+  ul {
+    width: 256px;
+    height: 86%;
+    top: 95px;
+    left: 12px;
+    border-radius: 12px;
+    list-style: none;
+    margin: 0 auto;
+    display: flex;
+    padding: 10px 7px;
+    flex-direction: column;
+    gap: 3px;
+    background-color: white;
+
+    li {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0px 16px;
+      margin: 3px 0;
+      gap: 24px;
+      height: 40px;
+      border-radius: 6px;
+      transition: 0.2s;
+      cursor: pointer;
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+
+      span {
+        color: #344054;
+      }
+    }
+
+    li:not(.active):hover {
+      background-color: #F9FAFB;
+    }
+
+    .active {
+      background-color: #FF8300;
+
+      span {
+        color: white;
+      }
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+}

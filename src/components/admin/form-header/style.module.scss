@@ -1,0 +1,26 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 93px;
+  position: relative;
+
+  h3 {
+    font-weight: 600;
+    font-size: 18px;
+    color: #101828;
+  }
+
+  img {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.bannerAddP {
+  font-size: 14px;
+  font-weight: 600;
+  color: #101828;
+
+}

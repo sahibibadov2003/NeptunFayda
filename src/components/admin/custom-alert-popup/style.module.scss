@@ -1,0 +1,33 @@
+.main {
+  width: 487px;
+  height: 212px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 12px 32px 12px;
+  .quit {
+    align-self: flex-end;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    &:hover {
+      background-color: #06060614;
+    }
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 22px;
+    color: #241a04;
+    margin: 12px 0px 24px 0;
+  }
+  .buttons {
+    display: flex;
+    gap: 16px;
+  }
+}

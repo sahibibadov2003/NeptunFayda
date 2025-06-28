@@ -1,0 +1,59 @@
+.container {
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #eaecf0;
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    padding: 24px;
+    gap: 24px;
+    border-top: 1px solid #eaecf0;
+  }
+}
+
+.inputWrapper {
+  position: relative;
+  width: 48%;
+
+  input {
+    padding-right: 40px;
+  }
+
+  .eyeIcon {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    z-index: 2;
+    margin-top: 10px;
+  }
+}
+
+.inputGroup {
+  width: 48%;
+
+  input,
+  .MuiInputBase-root {
+    transition: border 0.2s ease;
+  }
+}
+
+.errorInput {
+  input,
+  .MuiInputBase-root {
+    border: 1px solid #eb5757 !important;
+  }
+}
+
+.activeInput {
+  input,
+  .MuiInputBase-root {
+    border: 1px solid #ff8300 !important;
+  }
+}

@@ -1,0 +1,16 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+  label {
+    color: #667085;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .error_message {
+    font-size: 14px;
+    color: #eb5757;
+    margin-top: -8px;
+  }
+}

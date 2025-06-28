@@ -1,0 +1,70 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 24px auto 56px auto;
+  max-width: 360px;
+  align-items: center;
+ 
+  .bonus_div {
+    width: 100%;
+    height: 110px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    margin-bottom: 8px;
+  
+   
+    background-color: #880000;
+  
+    &.classic {
+      background-color: #880000; 
+    }
+  
+    &.standart {
+      background-color: #FF8300 ;
+    }
+  
+    > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: white;
+      gap: 8px;
+  
+      > :nth-child(1) {
+        font-size: 16px;
+        font-weight: 600;
+      }
+  
+      > :nth-child(2) {
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: 0%;
+  
+        > span {
+          font-size: 24px;
+          font-weight: 400;
+        }
+      }
+    }
+  
+    > img {
+      width: 60px;
+      height: 62px;
+    }
+  }
+  
+
+  > h1 {
+    color: #101828;
+    font-size: 36px;
+    font-weight: 600;
+  }
+  > p {
+    color: #475467;
+    margin-bottom: 12px;
+  }
+}

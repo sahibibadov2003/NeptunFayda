@@ -1,0 +1,35 @@
+.header {
+  max-width: 500px;
+  margin: 32px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  > img {
+    height: 39px;
+    width: 215px;
+    image-rendering: crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+    cursor: pointer;
+  }
+  > :nth-child(2) {
+    display: flex;
+    gap: 24px;
+    > a {
+      display: flex;
+      align-items: center;
+      color: #ff8300;
+      gap: 4px;
+      font-weight: 600;
+      font-size: 20px;
+      text-decoration: none;
+    }
+  }
+}
+@media (max-width: 768px) {
+  .header {
+    > img {
+      height: 31px;
+      width: 171px;
+    }
+  }
+}

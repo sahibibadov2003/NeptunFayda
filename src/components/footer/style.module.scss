@@ -1,0 +1,27 @@
+.footer {
+  max-width: 500px;
+  margin: 0 auto;
+  margin-top: auto;
+  > :nth-child(1) {
+    display: flex;
+    font-size: 10px;
+    color: #475467;
+    text-decoration: none;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    margin-left: 1px;
+  }
+  > :nth-child(2) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    p,
+    p > a {
+      font-size: 10px;
+      color: #475467;
+      text-decoration: none;
+    }
+  }
+}

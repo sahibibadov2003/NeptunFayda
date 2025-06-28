@@ -1,0 +1,95 @@
+// .wrapper {
+//   display: flex;
+//   flex-direction: column;
+//   width: 100%;
+//   gap: 4px;
+//   label {
+//     color: #344054;
+//     font-weight: 500;
+//     font-size: 14px;
+//   }
+//   input {
+//     outline: none;
+//     height: 44px;
+//     border: 1px solid #d0d5dd;
+//     border-radius: 8px;
+//     padding-left: 12px;
+//     font-size: 16px;
+//     color: #667085;
+//     background-color: transparent;
+//     &::placeholder {
+//       color: #98a2b3;
+//     }
+//     &:focus {
+//       border: 1px solid #ff830080;
+//     }
+//   }
+//   .error_message {
+//     font-size: 14px;
+//     color: #eb5757;
+//   }
+//   .info {
+//     font-size: 14px;
+//     color: #475467;
+//   }
+// }
+// input {
+  
+//   &.error {
+//     border: 1px solid #eb5757;
+//   }
+
+//   &.active {
+//     border: 1px solid #ff8300;
+//   }
+// }
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+
+  label {
+    color: #344054;
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  input {
+    outline: none;
+    height: 44px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    padding-left: 12px;
+    font-size: 16px;
+    color: #667085;
+    background-color: transparent;
+
+    &::placeholder {
+      color: #98a2b3;
+    }
+
+    &:focus {
+      border: 1px solid #ff830080;
+    }
+  }
+
+  .error_message {
+    font-size: 14px;
+    color: #eb5757;
+  }
+
+  .info {
+    font-size: 14px;
+    color: #475467;
+  }
+
+  // Əlavə class'lar
+  .error {
+    border: 1px solid #eb5757 !important;
+  }
+
+  // .active {
+  //   border: 1px solid #ff8300 !important;
+  // }
+}

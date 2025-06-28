@@ -1,0 +1,67 @@
+.container {
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #eaecf0;
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    padding: 32px 24px;
+    gap: 24px;
+    border-top: 1px solid #eaecf0;
+    .file_input {
+      width: 100%;
+      height: 104px;
+      border: 1px solid #d0d5dd;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      position: relative;
+      .upload_pic {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #eaecf0;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        > img {
+          width: 20px;
+        }
+      }
+      p {
+        font-size: 14px;
+        font-weight: 600;
+        > .add_image,
+        .file_name {
+          color: #ff8300;
+          cursor: pointer;
+        }
+        .file_name {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          > :nth-child(2) {
+            color: #eb5757;
+            font-size: 28px;
+            z-index: 5;
+          }
+        }
+        .drag_image {
+          color: #475467;
+        }
+      }
+      > input {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
+
+

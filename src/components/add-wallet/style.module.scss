@@ -1,0 +1,39 @@
+.content {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  background-color: white;
+  overflow-x: auto;
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+    > h1 {
+      font-size: 24px;
+      text-align: center;
+      color: "#101828";
+    }
+    > :nth-child(2) {
+      font-size: 24px;
+      background-color: #06060614;
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  > p {
+    text-align: center;
+    color: #475467;
+    font-size: 18px;
+    line-height: 28px;
+  }
+  > :nth-child(3) {
+    cursor: pointer;
+    max-width: 90%;
+  }
+}
