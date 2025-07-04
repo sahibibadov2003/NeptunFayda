@@ -17,133 +17,159 @@ const AddAdmin = () => {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [roles, setRoles] = useState([]);
 
   const navigate = useNavigate();
 
   const initialFormState = {
     name: "",
     surname: "",
-    role: "",
+    role: null,
     username: "",
     password: "",
     status: true,
   };
 
   const [formInputs, setFormInputs] = useState(initialFormState);
-  const [selectIn, setSelectIn] = useState(false)
-  const [selectIn2, setSelectIn2] = useState(false)
+  const [selectIn, setSelectIn] = useState(false);
+  const [selectIn2, setSelectIn2] = useState(false);
+
   useEffect(() => {
-    if (id) {
-      getUser(id);
-    }
-  }, []);
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        
+        const rolesResponse = await axiosInstance.get("/admin/roles");
+        const rolesData = Array.isArray(rolesResponse.data?.data) 
+          ? rolesResponse.data.data 
+          : Array.isArray(rolesResponse.data) 
+            ? rolesResponse.data 
+            : [];
+        setRoles(rolesData);
 
-  const getUser = async (userId) => {
-    try {
-      setLoading(true);
-      const res = await axiosInstance.get(`/admin/admins/${userId}`);
-      const data = res.data.data;
+        if (id) {
+          const userResponse = await axiosInstance.get(`/admin/admins/${id}`);
+          const userData = userResponse.data.data;
+          
+          const userRole = rolesData.find(r => r.id === userData.role?.id) || null;
+          
+          setFormInputs({
+            name: userData.name || "",
+            surname: userData.surname || "",
+            role: userRole,
+            username: userData.username || "",
+            password: "",
+            status: userData.status !== undefined ? userData.status : true,
+          });
 
-      const updatedInputs = Object.keys(initialFormState).reduce((acc, key) => {
-        acc[key] = data[key] ?? initialFormState[key];
-        return acc;
-      }, {});
+          if (userRole) {
+            setSelectIn2(true);
+          }
+        }
+      } catch (err) {
+        console.error("Data loading error:", err);
+        toast.error(
+          err.response?.data?.message || err.message || "Xəta baş verdi",
+          { id: "admins-init-error" }
+        );
+        navigate(-1);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-      // updatedInputs.username = "";
-      updatedInputs.password = "";
-
-      setFormInputs(updatedInputs);
-    } catch (err) {
-      toast.error(
-        err.response?.data?.message || err.message || "Xəta baş verdi",
-        { id: "admins-get-admin-error" }
-      );
-      navigate(-1);
-    } finally {
-      setLoading(false);
-    }
-  };
+    fetchData();
+  }, [id]);
 
   const validateForm = () => {
     return {
       name: !formInputs.name,
       surname: !formInputs.surname,
-      role: !formInputs.role || formInputs.role === "select",
+      role: !formInputs.role,
       username: !formInputs.username,
-      password: !formInputs.password,
+      password: !formInputs.password && !id,
     };
   };
-  const errors = validateForm()
 
   const handleChangeFormInputValue = (e) => {
+    const { name, value } = e.target;
 
-    if (e.target.name == 'role') {
-      if (formInputs.role !== "" || formInputs.role !== 'select') {
-        setSelectIn(false)
-        setSelectIn2(true)
+    if (name === "role") {
+      if (value === "select") {
+        setFormInputs(prev => ({
+          ...prev,
+          role: null
+        }));
+        setSelectIn2(false);
       } else {
-        selectIn2(false)
+        const selectedRole = roles.find(role => role.name === value);
+        setFormInputs(prev => ({
+          ...prev,
+          role: selectedRole || null
+        }));
+        
+        if (selectedRole) {
+          setSelectIn(false);
+          setSelectIn2(true);
+        } else {
+          setSelectIn2(false);
+        }
       }
+    } else {
+      setFormInputs(prev => ({
+        ...prev,
+        [name]: value
+      }));
     }
-    setFormInputs({ ...formInputs, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitted(true);
-    const newErrors = validateForm();
+    const errors = validateForm();
 
-    for (let key in newErrors) {
-      if (errors.role == 1) {
-        setSelectIn(true)
-      }
-      if (newErrors[key]) return;
+    if (errors.role) {
+      setSelectIn(true);
     }
 
-    id ? await editUser() : await addUser();
-  };
+    if (Object.values(errors).some(error => error)) {
+      return;
+    }
 
-  const addUser = async () => {
     try {
-      if (loading) return;
       setLoading(true);
-      await axiosInstance.post(`/admin/admins`, formInputs);
+      
+      const postData = {
+        name: formInputs.name,
+        surname: formInputs.surname,
+        username: formInputs.username,
+        roleId: formInputs.role?.id || null,
+        status: formInputs.status,
+      };
 
-      setFormInputs(initialFormState);
-      setSubmitted(false);
+      if (formInputs.password || !id) {
+        postData.password = formInputs.password;
+      }
 
-      toast.success("Uğurla əlavə edildi");
+      let response;
+      if (id) {
+        response = await axiosInstance.patch(`/admin/admins/${id}`, postData);
+        toast.success("Admin uğurla yeniləndi");
+      } else {
+        response = await axiosInstance.post("/admin/admins", postData);
+        toast.success("Admin uğurla əlavə edildi");
+      }
 
       navigate("/admn/admins");
-
     } catch (err) {
+      console.error("Submission error:", {
+        message: err.message,
+        response: err.response?.data,
+        stack: err.stack
+      });
       toast.error(
         err.response?.data?.message || err.message || "Xəta baş verdi",
-        { id: "admins-add-admin-error" }
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const editUser = async () => {
-    try {
-      if (loading) return;
-      setLoading(true);
-      await axiosInstance.patch(`/admin/admins/${id}`, formInputs);
-
-
-      setFormInputs(initialFormState);
-      setSubmitted(false);
-
-      toast.success("Uğurla redaktə edildi");
-
-
-
-    } catch (err) {
-      toast.error(
-        err.response?.data?.message || err.message || "Xəta baş verdi",
-        { id: "admins-edit-admin-error" }
+        { id: "admins-submit-error" }
       );
     } finally {
       setLoading(false);
@@ -152,7 +178,9 @@ const AddAdmin = () => {
 
   const getInputClass = (field) => {
     if (!submitted) return "";
-    return formInputs[field] ? styles.activeInput : styles.errorInput;
+    return field === "role" 
+      ? (formInputs.role ? styles.activeInput : styles.errorInput)
+      : (formInputs[field] ? styles.activeInput : styles.errorInput);
   };
 
   return (
@@ -190,14 +218,12 @@ const AddAdmin = () => {
 
           <div className={clsx(styles.inputGroup, getInputClass("role"))}>
             <CustomSelect
-              value={formInputs.role || "select"}
+              value={formInputs.role?.name || "select"}
               onChange={handleChangeFormInputValue}
               label="İstifadəçi qrupu"
               name="role"
               activeSelect={selectIn2 ? 1 : 0}
-              errorBorder={
-                selectIn ? 1 : 0
-              }
+              errorBorder={selectIn ? 1 : 0}
               placeholder="İstifadəçi qrupu"
               width="100%"
               popupHeight="92px"
@@ -205,8 +231,11 @@ const AddAdmin = () => {
               <MenuItem value="select" sx={{ display: "none" }}>
                 İstifadəçi qrupu
               </MenuItem>
-              <MenuItem value="ADMIN">Admin</MenuItem>
-              <MenuItem value="MANAGER">Manager</MenuItem>
+              {roles.map((role) => (
+                <MenuItem key={role.id} value={role.name}>
+                  {role.name}
+                </MenuItem>
+              ))}
             </CustomSelect>
           </div>
 
@@ -233,7 +262,7 @@ const AddAdmin = () => {
               onChange={handleChangeFormInputValue}
               label="Şifrə"
               name="password"
-              placeholder="*****"
+              placeholder={id ? "*****" : "*****"}
               type={showPassword ? "text" : "password"}
             />
             <img
@@ -253,3 +282,33 @@ const AddAdmin = () => {
 };
 
 export default AddAdmin;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

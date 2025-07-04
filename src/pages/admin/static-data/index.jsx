@@ -68,7 +68,7 @@ const StaticData = () => {
     let urlToSend = url;
     try {
       setLoading(true);
-      let res = await axiosInstance.get(`/static-data?${urlToSend}`);
+      let res = await axiosInstance.get(`/admin/static-data?${urlToSend}`);
       setData(res.data.data ?? []);
       setPagination({
         pageNumber: res.data.number,
@@ -89,7 +89,7 @@ const StaticData = () => {
     try {
       if (loading) return;
       setLoading(true);
-      await axiosInstance.delete(`/static-data/${deleteItem}`);
+      await axiosInstance.delete(`/admin/static-data/${deleteItem}`);
       setDeleteItem(null);
       let url = "pageNumber=1&pageSize=10";
       getData(url);

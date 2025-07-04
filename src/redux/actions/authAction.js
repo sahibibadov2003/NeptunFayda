@@ -20,32 +20,7 @@ export const LoginRequest = createAsyncThunk(
   }
 );
 
-// export const LoginRequest = createAsyncThunk(
-//   "auth/LoginRequest",
-//   async (data, thunkApi) => {
-//     try {
-//       const response = await axiosInstance.post(
-//         "/public/admin/auth/login",
-//         {
-//           username: data.userName,
-//           password: data.password,
-//         },
-//         {
-//           headers: {
-//             "Accept-Language": "az", // Dil başlığı Azərbaycan dili kimi göndərilir
-//           },
-//         }
-//       );
 
-//       const responseData = response.data.data.token;
-//       return responseData;
-//     } catch (err) {
-//       return thunkApi.rejectWithValue(
-//         err.response?.data?.message || err.message || "Xəta baş verdi"
-//       );
-//     }
-//   }
-// );
 
 export const GetMyInformation = createAsyncThunk(
   "auth/GetMyInformation",

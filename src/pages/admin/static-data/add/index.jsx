@@ -58,9 +58,9 @@ const AddStaticData = () => {
     try {
       setLoading(true);
       if (id) {
-        await axiosInstance.patch(`/static-data/${id}`, formInputs);
+        await axiosInstance.patch(`/admin/static-data/${id}`, formInputs);
       } else {
-        await axiosInstance.post(`/static-data`, formInputs);
+        await axiosInstance.post(`/admin/static-data`, formInputs);
       }
       navigate(-1); 
     } catch (err) {
@@ -74,7 +74,7 @@ const AddStaticData = () => {
       const fetchData = async () => {
         try {
           setLoading(true);
-          const res = await axiosInstance.get(`/static-data/${id}`);
+          const res = await axiosInstance.get(`/admin/static-data/${id}`);
           setFormInputs({
             name: res.data.data.name || "",
             value: res.data.data.value || "",

@@ -6,6 +6,7 @@ const CustomFormInput = ({
   name,
   label,
   value,
+  inputProps = {},
   onChange = () => {},
   errorMessage = "",
   infoMessage = "",
@@ -43,6 +44,7 @@ const CustomFormInput = ({
         disabled={disabled}
         onKeyDown={onKeyDown}
         placeholder={placeholder}
+         {...inputProps} 
       />
       {error ? (
         <i className={styles.error_message}>{errorMessage}</i>

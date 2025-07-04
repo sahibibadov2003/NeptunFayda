@@ -1,3 +1,4 @@
+
 import { useNavigate, useLocation } from "react-router-dom";
 import styles from "./style.module.scss";
 import { useSelector } from "react-redux";
@@ -7,40 +8,47 @@ const Sidebar = () => {
   const location = useLocation();
   const { userInfo } = useSelector((store) => store.auth);
 
-  const menuItems = [
-    userInfo.role === "ADMIN" && {
+  
+  const menuItems = [     {
       icon: "/sidebar-user.svg",
       text: "Admin",
       link: "/admn/admins",
+      permission: "ADMIN",
     },
     {
       icon: "/sidebar-bell.svg",
       text: "Bildirişlər",
       link: "/admn/notifications",
+      permission: "NOTIFICATIONS",
     },
     {
       icon: "/sidebar-document.svg",
       text: "Statik Məlumatlar",
       link: "/admn/static-data",
+      permission: "STATIC_DATA",
     },
     {
       icon: "/markets.svg",
       text: "Mağazalar",
       link: "/admn/markets",
+      permission: "BRANCH_COORDINATES",
     },
     {
       icon: "/picture.svg",
       text: "Banner",
       link: "/admn/banner",
+      permission: "WALLET_FILE",
     },
-     {
+    {
       icon: "/usericon.svg",
       text: "Müştəri Profili",
       link: "/admn/userprofile",
+      permission: "CUSTOMER_INFORMATION",
     },
-
-  ].filter(Boolean);
-
+  ].filter(
+    (item) => userInfo?.role?.permissions?.includes(item.permission)
+  );
+  
   return (
     <aside className={`${styles.sidebar} ${location.pathname == '/admn/userprofile' ? "overflowUserPage" : ""}`}>
       <img src="/logo.png" alt="Logo" />
@@ -64,3 +72,8 @@ const Sidebar = () => {
 };
 
 export default Sidebar;
+
+
+
+
+
