@@ -96,7 +96,8 @@ const Home = () => {
     }
 
     if (name === 'name' || name === 'surname') {
-      const regex = /^[\u0041-\u005A\u0061-\u007A\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF\u0100-\u017F\u0180-\u024F\u0250-\u02AF\u0131\u0130\u015E\u015F\u011E\u011F\u00E7\u00C7\u0020]+$/;
+      // const regex = /^[\u0041-\u005A\u0061-\u007A\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF\u0100-\u017F\u0180-\u024F\u0250-\u02AF\u0131\u0130\u015E\u015F\u011E\u011F\u00E7\u00C7\u0020]+$/;
+      const regex = /^[\p{L}\s'-]+$/u;
 
       let processedValue = '';
       for (let i = 0; i < value.length; i++) {
@@ -208,17 +209,30 @@ const Home = () => {
     );
   };
 
+  // const replaceTurkishI = (text) => {
+  //   return text
+  //     .toUpperCase()
+  //     .replace(/[Iİ]/g, (match) =>
+  //       (i18n.language ?? '').slice(0, 2).toLowerCase() === 'az'
+  //         ? match === 'I'
+  //           ? 'I'
+  //           : 'İ'
+  //         : match === 'İ'
+  //           ? 'İ'
+  //           : 'I'
+  //     );
+  // };
   const replaceTurkishI = (text) => {
     return text
       .toUpperCase()
       .replace(/[Iİ]/g, (match) =>
         (i18n.language ?? '').slice(0, 2).toLowerCase() === 'az'
           ? match === 'I'
-            ? 'İ'
-            : 'I'
-          : match === 'İ'
             ? 'I'
             : 'İ'
+          : match === 'İ'
+            ? 'İ'
+            : 'I'
       );
   };
 
@@ -445,7 +459,7 @@ const Home = () => {
                     error={errors.pin}
                     errorMessage={
                       errors.pin === 1
-                        ? t('FIN kodunuzu daxil edin')
+                        ? t('FİN kodunuzu daxil edin')
                         : errors.pin === 2
                           ? t('Daxil etdiyiniz FİN kod yanlışdır')
                           : t('Daxil etdiyiniz FİN kod yanlışdır')

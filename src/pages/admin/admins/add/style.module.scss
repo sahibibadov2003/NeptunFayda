@@ -57,3 +57,25 @@
     border: 1px solid #ff8300 !important;
   }
 }
+
+.inputGroup {
+  position: relative; 
+}
+
+.inputIcon {
+  position: absolute;
+  left: 90px; 
+  top: 63%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.inputWithIcon {
+  padding-left: 32px !important; 
+}
+.divCustom{
+  margin-top: 21px;
+  width: 100%;
+}

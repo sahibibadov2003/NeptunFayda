@@ -95,15 +95,13 @@ const SearchForm = () => {
     addWalletPopup,
     searchError,
     customerDetails,
-    otpVerified // Make sure this is properly set in your Redux store
+    otpVerified 
   } = useSelector((store) => store.home);
 
-  // State management
   const [isCardFind, setIsCardFind] = useState(true);
   const [isSearched, setIsSearched] = useState(false);
-  const [borderState, setBorderState] = useState("default"); // "default", "typing", "error", "success"
+  const [borderState, setBorderState] = useState("default");
 
-  // Effect to handle OTP verification success
   useEffect(() => {
     if (otpVerified) {
       setBorderState("success");
@@ -112,14 +110,12 @@ const SearchForm = () => {
     }
   }, [otpVerified]);
 
-  // Effect to handle search results
   useEffect(() => {
     if (isSearched) {
       setBorderState(isCardFind ? "success" : "error");
     }
   }, [isSearched, isCardFind]);
 
-  // Handle form submission
   const handleSubmit = (e) => {
     e.preventDefault();
     if (loading || addWalletPopup) return;
@@ -140,23 +136,19 @@ const SearchForm = () => {
       });
   };
 
-  // Handle input changes
   const handleInputChange = (e) => {
     const onlyNumbers = e.target.value.replace(/\D/g, "");
     dispatch(setSearchInput(onlyNumbers));
 
-    // Reset states when typing
     if (searchError.message) {
       dispatch(setSearchError({}));
     }
     if (!isCardFind) setIsCardFind(true);
     if (isSearched) setIsSearched(false);
 
-    // Update border state based on input
     setBorderState(onlyNumbers.length > 0 ? "typing" : "default");
   };
 
-  // Determine border style
   const getBorderStyle = () => {
     switch (borderState) {
       case "error":
@@ -189,14 +181,16 @@ const SearchForm = () => {
             cursor: loading || addWalletPopup ? "not-allowed" : "pointer",
             background: "none",
             border: "none",
+            borderLeft: "1px solid #d0d5dd",
             outline: "none",
-            padding: "8px 0",
+            padding: "8px 0px 8px 1px",
             marginRight: "8px",
             display: "flex",
-            alignItems: "center"
+            alignItems: "center",
+            height: "24px" 
           }}
         >
-          <IoSearchOutline size={18} />
+          <IoSearchOutline size={18} style={{ marginLeft: "8px" }} />
         </button>
 
         <input
@@ -216,7 +210,6 @@ const SearchForm = () => {
         />
       </div>
 
-      {/* Error messages */}
       {borderState === "error" && (
         <>
           {searchError.message && !searchError.backendError && (

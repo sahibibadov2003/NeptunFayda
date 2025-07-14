@@ -82,7 +82,7 @@ const FormFooter = () => {
           variant="contained"
           sx={{
             textTransform: "none",
-            minWidth: isUserProfilePage ? "240px" : "114px", // YALNIZ userprofile səhifəsində ölçü dəyişir
+            minWidth: isUserProfilePage ? "240px" : "114px", 
             height: isUserProfilePage ? "44px" : "40px",
             fontSize: isUserProfilePage ? "16px" : "14px",
             fontWeight: "600",

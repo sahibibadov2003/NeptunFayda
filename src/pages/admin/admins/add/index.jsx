@@ -1,4 +1,374 @@
 
+
+// import styles from "./style.module.scss";
+// import FormHeader from "../../../../components/admin/form-header";
+// import CustomFormInput from "../../../../components/custom-form-input";
+// import { useEffect, useState } from "react";
+// import FormFooter from "../../../../components/admin/form-footer";
+// import CustomSelect from "../../../../components/custom-select";
+// import axiosInstance from "../../../../services/admin-api";
+// import { MenuItem } from "@mui/material";
+// import toast from "react-hot-toast";
+// import { useNavigate, useParams } from "react-router-dom";
+// import SimpleBackdrop from "../../../../components/loader";
+// import clsx from "clsx";
+
+// const AddAdmin = () => {
+//   const { id } = useParams();
+//   const navigate = useNavigate();
+
+//   const [loading, setLoading] = useState(false);
+//   const [showPassword, setShowPassword] = useState(false);
+//   const [submitted, setSubmitted] = useState(false);
+//   const [roles, setRoles] = useState([]);
+//   const [foundUsername, setFoundUsername] = useState("");
+
+//   const [logoIdToastShown, setLogoIdToastShown] = useState(false);
+//   const [foundToastShown, setFoundToastShown] = useState(false);
+
+//   const [formInputs, setFormInputs] = useState({
+//     name: "",
+//     surname: "",
+//     role: null,
+//     username: "",
+//     password: "",
+//     status: true,
+//     logoId: "",
+//   });
+
+//   useEffect(() => {
+//     const fetchData = async () => {
+//       setLoading(true);
+//       try {
+//         const rolesResp = await axiosInstance.get("/admin/roles");
+//         const rolesData = Array.isArray(rolesResp.data?.data) ? rolesResp.data.data : [];
+//         setRoles(rolesData);
+
+//         if (id) {
+//           const userResp = await axiosInstance.get(`/admin/admins/${id}`);
+//           const user = userResp.data.data;
+//           const userRole = rolesData.find(r => r.id === user.role?.id) || null;
+
+//           setFormInputs({
+//             name: user.name || "",
+//             surname: user.surname || "",
+//             role: userRole,
+//             username: user.username || "",
+//             password: "",
+//             status: user.status !== undefined ? user.status : true,
+//             logoId: user.logoId?.toString() || "",
+//           });
+
+//           if (user.logoId) {
+//             try {
+//               const res = await axiosInstance.get(`/admin/admins/logo-username/${user.logoId}`);
+//               const username = res.data?.data?.username || "";
+//               setFoundUsername(username);
+//             } catch {
+//               setFoundUsername("");
+//             }
+//           }
+//         }
+//       } catch (err) {
+//         const msg = err.response?.data?.message;
+//         const translated = translateError(msg);
+//         toast.error(translated);
+//         navigate(-1);
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
+
+//     fetchData();
+//   }, [id, navigate]);
+
+//   const translateError = (msg) => {
+//     switch (msg) {
+//       case "Logo Username is not found by this ID.":
+//       case "User Logo ID not found.":
+//         return "Bu ID-yə uyğun istifadəçi tapılmadı";
+//       default:
+//         return msg || "Xəta baş verdi";
+//     }
+//   };
+
+//   const validateForm = () => {
+//     const errors = {
+//       name: !formInputs.name,
+//       surname: !formInputs.surname,
+//       role: !formInputs.role,
+//       username: !formInputs.username,
+//       password: !formInputs.password && !id,
+//     };
+//     return errors;
+//   };
+
+//   const handleChange = (e) => {
+//     const { name, value } = e.target;
+//     if (name === "role") {
+//       const selected = roles.find(r => r.name === value) || null;
+//       setFormInputs(prev => ({ ...prev, role: selected }));
+//     } else if (name === "logoId") {
+//       setFoundUsername("");
+//       setLogoIdToastShown(false);
+//       setFoundToastShown(false);
+//       setFormInputs(prev => ({ ...prev, logoId: value }));
+//     } else {
+//       setFormInputs(prev => ({ ...prev, [name]: value }));
+//     }
+//   };
+
+//   const handleSearchById = async () => {
+//     if (!formInputs.logoId) {
+//       if (!logoIdToastShown) {
+//         toast.error("Zəhmət olmasa ID daxil edin");
+//         setLogoIdToastShown(true);
+//       }
+//       return;
+//     }
+
+//     setLoading(true);
+//     try {
+//       const res = await axiosInstance.get(`/admin/admins/logo-username/${formInputs.logoId}`);
+//       const usr = res.data?.data?.username || "";
+//       setFoundUsername(usr);
+
+//       if (usr && !foundToastShown) {
+//         toast.success("İstifadəçi adı tapıldı");
+//         setFoundToastShown(true);
+//         setLogoIdToastShown(false);
+//       } else if (!usr && !logoIdToastShown) {
+//         toast.error("Bu ID-yə uyğun istifadəçi tapılmadı");
+//         setLogoIdToastShown(true);
+//       }
+//     } catch (err) {
+//       const message = err.response?.data?.message;
+//       const translated = translateError(message);
+
+//       if (!logoIdToastShown) {
+//         toast.error(translated);
+//         setLogoIdToastShown(true);
+//       }
+//       setFoundUsername("");
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     setSubmitted(true);
+//     const errors = validateForm();
+
+//     if (Object.values(errors).some(Boolean)) return;
+
+//     setLoading(true);
+//     try {
+//       const data = {
+//         name: formInputs.name,
+//         surname: formInputs.surname,
+//         username: formInputs.username,
+//         roleId: formInputs.role?.id || null,
+//         status: formInputs.status,
+//       };
+
+//       if (formInputs.logoId !== "") {
+//         data.logoId = formInputs.logoId;
+//       }
+
+//       if (formInputs.password || !id) data.password = formInputs.password;
+
+//       if (id) {
+//         await axiosInstance.put(`/admin/admins/${id}`, data);
+//         toast.success("Admin uğurla yeniləndi");
+//       } else {
+//         await axiosInstance.post(`/admin/admins`, data);
+//         toast.success("Admin uğurla əlavə edildi");
+//       }
+
+//       navigate("/admn/admins");
+//     } catch (err) {
+//       const msg = err.response?.data?.message;
+//       const translated = translateError(msg);
+//       toast.error(translated);
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   const getClass = (field) =>
+//     submitted && !formInputs[field] ? styles.errorInput : "";
+
+//   return (
+//     <>
+//       <div className={styles.container}>
+//         <FormHeader
+//           buttonText="Geri"
+//           buttonImage="/back.svg"
+//           width="85px"
+//           headingText={id ? "Redaktə et" : "Əlavə et"}
+//           buttonLink={-1}
+//         />
+//         <form onSubmit={handleSubmit}>
+//           <div className={clsx(styles.inputGroup, getClass("name"))}>
+//             <CustomFormInput
+//               name="name"
+//               label="Ad"
+//               value={formInputs.name}
+//               onChange={handleChange}
+//               placeholder="Ad"
+//               width="100%"
+//             />
+//           </div>
+//           <div className={clsx(styles.inputGroup, getClass("surname"))}>
+//             <CustomFormInput
+//               name="surname"
+//               label="Soyad"
+//               value={formInputs.surname}
+//               onChange={handleChange}
+//               placeholder="Soyad"
+//               width="100%"
+//             />
+//           </div>
+//           {/* <div className={clsx(styles.inputGroup, getClass("role"))}>
+//             <CustomSelect
+//               name="role"
+//               value={formInputs.role?.name || "select"}
+//               onChange={handleChange}
+//               label="İstifadəçi qrupu"
+//               activeSelect={formInputs.role ? 1 : 0}
+//               placeholder="İstifadəçi qrupu"
+//               width="100%"
+//               popupHeight="92px"
+//             >
+//               <MenuItem value="select" sx={{ display: "none" }}>
+//                 İstifadəçi qrupu
+//               </MenuItem>
+//               {roles.map((r) => (
+//                 <MenuItem key={r.id} value={r.name}>
+//                   {r.name}
+//                 </MenuItem>
+//               ))}
+//             </CustomSelect>
+//           </div> */}
+//           <div className={clsx(styles.inputGroup)}>
+//             <CustomSelect
+//               name="role"
+//               value={formInputs.role?.name || ""}
+//               onChange={handleChange}
+//               label="İstifadəçi qrupu"
+//               activeSelect={formInputs.role ? 1 : 0}
+//               placeholder="İstifadəçi qrupu"
+//               width="100%"
+//               popupHeight="92px"
+//               errorBorder={submitted && !formInputs.role}
+//             >
+//               <MenuItem value="" sx={{ display: "none" }}>
+//                 İstifadəçi qrupu
+//               </MenuItem>
+//               {roles.map((r) => (
+//                 <MenuItem key={r.id} value={r.name}>
+//                   {r.name}
+//                 </MenuItem>
+//               ))}
+//             </CustomSelect>
+//           </div>
+
+//           <div className={clsx(styles.inputGroup, getClass("username"))}>
+//             <CustomFormInput
+//               name="username"
+//               label="İstifadəçi adı"
+//               value={formInputs.username}
+//               onChange={handleChange}
+//               placeholder="İstifadəçi adı"
+//               width="100%"
+//             />
+//           </div>
+//           <div className={clsx(styles.inputGroup, getClass("password"), styles.inputWrapper)}>
+//             <CustomFormInput
+//               name="password"
+//               label="Şifrə"
+//               value={formInputs.password}
+//               onChange={handleChange}
+//               placeholder="*****"
+//               type={showPassword ? "text" : "password"}
+//               width="100%"
+//             />
+//             <img
+//               src={showPassword ? "/eye-closed.svg" : "/eye-open.svg"}
+//               alt="Toggle pwd"
+//               onClick={() => setShowPassword((v) => !v)}
+//               className={styles.eyeIcon}
+//             />
+//           </div>
+//           {/* <div className={clsx(styles.inputGroup)} style={{ display: "flex", gap: "10px" }}>
+//             <div style={{ position: "relative" }}>
+//               <CustomFormInput
+//                 name="logoId"
+//                 label="İstifadəçi ID-si"
+//                 placeholder="ID"
+//                 width="120px"
+//                 value={formInputs.logoId}
+//                 onChange={handleChange}
+//               />
+//               <img
+//                 src="/search-line.svg"
+//                 alt="Search"
+//                 height="20px"
+//                 width="20px"
+//                 className={styles.inputIcon}
+//                 onClick={handleSearchById}
+//               />
+//             </div>
+//             <div className={styles.divCustom}>
+//               <CustomFormInput
+//                 value={foundUsername}
+//                 disabled
+//                 placeholder="İstifadəçi adı"
+//               />
+//             </div>
+//           </div> */}
+//           <div className={clsx(styles.inputGroup)} style={{ display: "flex", gap: "10px" }}>
+//             <div style={{ position: "relative" }}>
+//               <CustomFormInput
+//                 name="logoId"
+//                 label="İstifadəçi ID-si"
+//                 placeholder="ID"
+//                 width="120px"
+//                 value={formInputs.logoId}
+//                 onChange={handleChange}
+//               />
+//               <img
+//                 src="/search-line.svg"
+//                 alt="Search"
+//                 height="20px"
+//                 width="20px"
+//                 className={styles.inputIcon}
+//                 onClick={handleSearchById}
+//               />
+//             </div>
+
+//             <div className={styles.divCustom}>
+//               <CustomFormInput
+//                 value={foundUsername}
+//                 disabled
+//                 placeholder="İstifadəçi adı"
+//                 className={foundUsername ? styles.orangeBorder : ""}
+//               />
+//             </div>
+//           </div>
+
+//           <FormFooter />
+//         </form>
+//       </div>
+//       <SimpleBackdrop loading={loading} />
+//     </>
+//   );
+// };
+
+// export default AddAdmin;
+
+
 import styles from "./style.module.scss";
 import FormHeader from "../../../../components/admin/form-header";
 import CustomFormInput from "../../../../components/custom-form-input";
@@ -14,64 +384,66 @@ import clsx from "clsx";
 
 const AddAdmin = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
+
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [roles, setRoles] = useState([]);
+  const [foundUsername, setFoundUsername] = useState("");
 
-  const navigate = useNavigate();
+  const [logoIdToastShown, setLogoIdToastShown] = useState(false);
+  const [foundToastShown, setFoundToastShown] = useState(false);
 
-  const initialFormState = {
+  const [roleTouched, setRoleTouched] = useState(false); // dəyişiklik izləmək üçün
+
+  const [formInputs, setFormInputs] = useState({
     name: "",
     surname: "",
     role: null,
     username: "",
     password: "",
     status: true,
-  };
-
-  const [formInputs, setFormInputs] = useState(initialFormState);
-  const [selectIn, setSelectIn] = useState(false);
-  const [selectIn2, setSelectIn2] = useState(false);
+    logoId: "",
+  });
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true);
       try {
-        setLoading(true);
-        
-        const rolesResponse = await axiosInstance.get("/admin/roles");
-        const rolesData = Array.isArray(rolesResponse.data?.data) 
-          ? rolesResponse.data.data 
-          : Array.isArray(rolesResponse.data) 
-            ? rolesResponse.data 
-            : [];
+        const rolesResp = await axiosInstance.get("/admin/roles");
+        const rolesData = Array.isArray(rolesResp.data?.data) ? rolesResp.data.data : [];
         setRoles(rolesData);
 
         if (id) {
-          const userResponse = await axiosInstance.get(`/admin/admins/${id}`);
-          const userData = userResponse.data.data;
-          
-          const userRole = rolesData.find(r => r.id === userData.role?.id) || null;
-          
+          const userResp = await axiosInstance.get(`/admin/admins/${id}`);
+          const user = userResp.data.data;
+          const userRole = rolesData.find(r => r.id === user.role?.id) || null;
+
           setFormInputs({
-            name: userData.name || "",
-            surname: userData.surname || "",
+            name: user.name || "",
+            surname: user.surname || "",
             role: userRole,
-            username: userData.username || "",
+            username: user.username || "",
             password: "",
-            status: userData.status !== undefined ? userData.status : true,
+            status: user.status !== undefined ? user.status : true,
+            logoId: user.logoId?.toString() || "",
           });
 
-          if (userRole) {
-            setSelectIn2(true);
+          if (user.logoId) {
+            try {
+              const res = await axiosInstance.get(`/admin/admins/logo-username/${user.logoId}`);
+              const username = res.data?.data?.username || "";
+              setFoundUsername(username);
+            } catch {
+              setFoundUsername("");
+            }
           }
         }
       } catch (err) {
-        console.error("Data loading error:", err);
-        toast.error(
-          err.response?.data?.message || err.message || "Xəta baş verdi",
-          { id: "admins-init-error" }
-        );
+        const msg = err.response?.data?.message;
+        const translated = translateError(msg);
+        toast.error(translated);
         navigate(-1);
       } finally {
         setLoading(false);
@@ -79,47 +451,79 @@ const AddAdmin = () => {
     };
 
     fetchData();
-  }, [id]);
+  }, [id, navigate]);
+
+  const translateError = (msg) => {
+    switch (msg) {
+      case "Logo Username is not found by this ID.":
+      case "User Logo ID not found.":
+        return "Bu ID-yə uyğun istifadəçi tapılmadı";
+      default:
+        return msg || "Xəta baş verdi";
+    }
+  };
 
   const validateForm = () => {
-    return {
+    const errors = {
       name: !formInputs.name,
       surname: !formInputs.surname,
       role: !formInputs.role,
       username: !formInputs.username,
       password: !formInputs.password && !id,
     };
+    return errors;
   };
 
-  const handleChangeFormInputValue = (e) => {
+  const handleChange = (e) => {
     const { name, value } = e.target;
-
     if (name === "role") {
-      if (value === "select") {
-        setFormInputs(prev => ({
-          ...prev,
-          role: null
-        }));
-        setSelectIn2(false);
-      } else {
-        const selectedRole = roles.find(role => role.name === value);
-        setFormInputs(prev => ({
-          ...prev,
-          role: selectedRole || null
-        }));
-        
-        if (selectedRole) {
-          setSelectIn(false);
-          setSelectIn2(true);
-        } else {
-          setSelectIn2(false);
-        }
-      }
+      const selected = roles.find(r => r.name === value) || null;
+      setFormInputs(prev => ({ ...prev, role: selected }));
+      setRoleTouched(true); // dəyişiklik oldu
+    } else if (name === "logoId") {
+      setFoundUsername("");
+      setLogoIdToastShown(false);
+      setFoundToastShown(false);
+      setFormInputs(prev => ({ ...prev, logoId: value }));
     } else {
-      setFormInputs(prev => ({
-        ...prev,
-        [name]: value
-      }));
+      setFormInputs(prev => ({ ...prev, [name]: value }));
+    }
+  };
+
+  const handleSearchById = async () => {
+    if (!formInputs.logoId) {
+      if (!logoIdToastShown) {
+        toast.error("Zəhmət olmasa ID daxil edin");
+        setLogoIdToastShown(true);
+      }
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await axiosInstance.get(`/admin/admins/logo-username/${formInputs.logoId}`);
+      const usr = res.data?.data?.username || "";
+      setFoundUsername(usr);
+
+      if (usr && !foundToastShown) {
+        toast.success("İstifadəçi adı tapıldı");
+        setFoundToastShown(true);
+        setLogoIdToastShown(false);
+      } else if (!usr && !logoIdToastShown) {
+        toast.error("Bu ID-yə uyğun istifadəçi tapılmadı");
+        setLogoIdToastShown(true);
+      }
+    } catch (err) {
+      const message = err.response?.data?.message;
+      const translated = translateError(message);
+
+      if (!logoIdToastShown) {
+        toast.error(translated);
+        setLogoIdToastShown(true);
+      }
+      setFoundUsername("");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -128,18 +532,11 @@ const AddAdmin = () => {
     setSubmitted(true);
     const errors = validateForm();
 
-    if (errors.role) {
-      setSelectIn(true);
-    }
+    if (Object.values(errors).some(Boolean)) return;
 
-    if (Object.values(errors).some(error => error)) {
-      return;
-    }
-
+    setLoading(true);
     try {
-      setLoading(true);
-      
-      const postData = {
+      const data = {
         name: formInputs.name,
         surname: formInputs.surname,
         username: formInputs.username,
@@ -147,41 +544,32 @@ const AddAdmin = () => {
         status: formInputs.status,
       };
 
-      if (formInputs.password || !id) {
-        postData.password = formInputs.password;
+      if (formInputs.logoId !== "") {
+        data.logoId = formInputs.logoId;
       }
 
-      let response;
+      if (formInputs.password || !id) data.password = formInputs.password;
+
       if (id) {
-        response = await axiosInstance.patch(`/admin/admins/${id}`, postData);
+        await axiosInstance.put(`/admin/admins/${id}`, data);
         toast.success("Admin uğurla yeniləndi");
       } else {
-        response = await axiosInstance.post("/admin/admins", postData);
+        await axiosInstance.post(`/admin/admins`, data);
         toast.success("Admin uğurla əlavə edildi");
       }
 
       navigate("/admn/admins");
     } catch (err) {
-      console.error("Submission error:", {
-        message: err.message,
-        response: err.response?.data,
-        stack: err.stack
-      });
-      toast.error(
-        err.response?.data?.message || err.message || "Xəta baş verdi",
-        { id: "admins-submit-error" }
-      );
+      const msg = err.response?.data?.message;
+      const translated = translateError(msg);
+      toast.error(translated);
     } finally {
       setLoading(false);
     }
   };
 
-  const getInputClass = (field) => {
-    if (!submitted) return "";
-    return field === "role" 
-      ? (formInputs.role ? styles.activeInput : styles.errorInput)
-      : (formInputs[field] ? styles.activeInput : styles.errorInput);
-  };
+  const getClass = (field) =>
+    submitted && !formInputs[field] ? styles.errorInput : "";
 
   return (
     <>
@@ -194,83 +582,106 @@ const AddAdmin = () => {
           buttonLink={-1}
         />
         <form onSubmit={handleSubmit}>
-          <div className={clsx(styles.inputGroup, getInputClass("name"))}>
+          <div className={clsx(styles.inputGroup, getClass("name"))}>
             <CustomFormInput
-              value={formInputs.name}
-              onChange={handleChangeFormInputValue}
-              label="Ad"
               name="name"
+              label="Ad"
+              value={formInputs.name}
+              onChange={handleChange}
               placeholder="Ad"
               width="100%"
             />
           </div>
-
-          <div className={clsx(styles.inputGroup, getInputClass("surname"))}>
+          <div className={clsx(styles.inputGroup, getClass("surname"))}>
             <CustomFormInput
-              value={formInputs.surname}
-              onChange={handleChangeFormInputValue}
-              label="Soyad"
               name="surname"
+              label="Soyad"
+              value={formInputs.surname}
+              onChange={handleChange}
               placeholder="Soyad"
               width="100%"
             />
           </div>
 
-          <div className={clsx(styles.inputGroup, getInputClass("role"))}>
+          <div className={clsx(styles.inputGroup)}>
             <CustomSelect
-              value={formInputs.role?.name || "select"}
-              onChange={handleChangeFormInputValue}
-              label="İstifadəçi qrupu"
               name="role"
-              activeSelect={selectIn2 ? 1 : 0}
-              errorBorder={selectIn ? 1 : 0}
+              value={formInputs.role?.name || ""}
+              onChange={handleChange}
+              label="İstifadəçi qrupu"
+              activeSelect={roleTouched ? 1 : 0}  // dəyişiklik olanda narıncı border
               placeholder="İstifadəçi qrupu"
               width="100%"
               popupHeight="92px"
+              errorBorder={submitted && !formInputs.role}
             >
-              <MenuItem value="select" sx={{ display: "none" }}>
+              <MenuItem value="" sx={{ display: "none" }}>
                 İstifadəçi qrupu
               </MenuItem>
-              {roles.map((role) => (
-                <MenuItem key={role.id} value={role.name}>
-                  {role.name}
+              {roles.map((r) => (
+                <MenuItem key={r.id} value={r.name}>
+                  {r.name}
                 </MenuItem>
               ))}
             </CustomSelect>
           </div>
 
-          <div className={clsx(styles.inputGroup, getInputClass("username"))}>
+          <div className={clsx(styles.inputGroup, getClass("username"))}>
             <CustomFormInput
-              value={formInputs.username}
-              onChange={handleChangeFormInputValue}
-              label="İstifadəçi adı"
               name="username"
+              label="İstifadəçi adı"
+              value={formInputs.username}
+              onChange={handleChange}
               placeholder="İstifadəçi adı"
               width="100%"
             />
           </div>
-
-          <div
-            className={clsx(
-              styles.inputGroup,
-              getInputClass("password"),
-              styles.inputWrapper
-            )}
-          >
+          <div className={clsx(styles.inputGroup, getClass("password"), styles.inputWrapper)}>
             <CustomFormInput
-              value={formInputs.password}
-              onChange={handleChangeFormInputValue}
-              label="Şifrə"
               name="password"
-              placeholder={id ? "*****" : "*****"}
+              label="Şifrə"
+              value={formInputs.password}
+              onChange={handleChange}
+              placeholder="*****"
               type={showPassword ? "text" : "password"}
+              width="100%"
             />
             <img
               src={showPassword ? "/eye-closed.svg" : "/eye-open.svg"}
-              alt="Şifrəni göstər/gizlət"
-              onClick={() => setShowPassword(!showPassword)}
+              alt="Toggle pwd"
+              onClick={() => setShowPassword((v) => !v)}
               className={styles.eyeIcon}
             />
+          </div>
+
+          <div className={clsx(styles.inputGroup)} style={{ display: "flex", gap: "10px" }}>
+            <div style={{ position: "relative" }}>
+              <CustomFormInput
+                name="logoId"
+                label="İstifadəçi ID-si"
+                placeholder="ID"
+                width="120px"
+                value={formInputs.logoId}
+                onChange={handleChange}
+              />
+              <img
+                src="/search-line.svg"
+                alt="Search"
+                height="20px"
+                width="20px"
+                className={styles.inputIcon}
+                onClick={handleSearchById}
+              />
+            </div>
+
+            <div className={styles.divCustom}>
+              <CustomFormInput
+                value={foundUsername}
+                disabled
+                placeholder="İstifadəçi adı"
+                className={foundUsername ? styles.orangeBorder : ""}
+              />
+            </div>
           </div>
 
           <FormFooter />
@@ -282,33 +693,3 @@ const AddAdmin = () => {
 };
 
 export default AddAdmin;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

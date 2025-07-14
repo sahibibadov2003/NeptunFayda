@@ -47,6 +47,7 @@ const FormHeader = ({
               alignItems: "center",
               gap: "8px",
               borderRadius: "8px",
+              
             }}
           >
             <img src={buttonImage} alt="" />

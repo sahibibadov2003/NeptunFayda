@@ -41,63 +41,236 @@
 //   }
 // }
 
-  .wrapper {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 4px;
 
-    label {
-      color: #344054;
-      font-weight: 500;
-      font-size: 14px;
+
+
+
+
+
+
+
+  // .wrapper {
+  //   display: flex;
+  //   flex-direction: column;
+  //   width: 100%;
+  //   gap: 4px;
+
+  //   label {
+  //     color: #344054;
+  //     font-weight: 500;
+  //     font-size: 14px;
+  //   }
+
+  //   .datepicker {
+  //     outline: none;
+  //     height: 44px;
+  //     border: 1px solid #d0d5dd;
+  //     border-radius: 8px;
+  //     padding-left: 12px;
+  //     font-size: 16px;
+  //     color: #667085;
+  //     background-color: transparent;
+
+  //     &::placeholder {
+  //       color: #98a2b3;
+  //     }
+
+  //     input::placeholder {
+  //       color: #98a2b3;
+  //     }
+  //   }
+
+  //   .default {
+  //     border: 1px solid #d0d5dd !important;
+  //   }
+
+  //   .error {
+  //     border: 1px solid #eb5757 !important;
+  //   }
+
+  //   .edited {
+  //     border: 1px solid #ff830080 !important;
+  //   }
+
+  //   :global {
+  //     .ant-picker-focused {
+  //       box-shadow: none;
+  //       border: 1px solid #ff830080;
+  //     }
+  //   }
+
+  //   .error_message2 {
+  //     font-size: 14px;
+  //     color: #eb5757;
+  //   }
+
+  //   .info {
+  //     font-size: 14px;
+  //     color: #475467;
+  //   }
+  // }
+
+
+
+
+
+
+
+
+  // 2222222222222222222222
+//   .wrapper {
+//   display: flex;
+//   flex-direction: column;
+//   width: 100%;
+//   gap: 4px;
+
+//   label {
+//     color: #344054;
+//     font-weight: 500;
+//     font-size: 14px;
+//   }
+
+//   .datepicker {
+//     // Bu sinif tək başına kifayət deyil, amma saxlaya bilərsən
+//     outline: none;
+//     height: 40px; // <-- buranı artır
+//     border: 1px solid #d0d5dd;
+//     border-radius: 8px;
+//     padding-left: 12px;
+//     font-size: 16px;
+//     color: #667085;
+//     background-color: transparent;
+
+//     &::placeholder {
+//       color: #98a2b3;
+//     }
+
+//     input::placeholder {
+//       color: #98a2b3;
+//     }
+//   }
+
+//   // Ant Design DatePicker üçün əlavə stil
+//   :global {
+//     .ant-picker {
+//       height: 43px !important; // <-- hündürlük artır
+//       border-radius: 8px;
+//     }
+
+//     .ant-picker-input > input {
+//       height: 40px !important; // <-- input sahəsi də hündür olsun
+//       line-height: 52px;
+//       font-size: 16px;
+//       padding: 0 1px;
+//     }
+
+//     .ant-picker-focused {
+//       box-shadow: none;
+//       border: 1px solid #ff830080;
+//     }
+//   }
+
+//   .default {
+//     border: 1px solid #d0d5dd !important;
+//   }
+
+//   .error {
+//     border: 1px solid #eb5757 !important;
+//   }
+
+//   .edited {
+//     border: 1px solid #ff830080 !important;
+//   }
+
+//   .error_message2 {
+//     font-size: 14px;
+//     color: #eb5757;
+//   }
+
+//   .info {
+//     font-size: 14px;
+//     color: #667085 ;
+//   }
+// }
+
+
+  
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 4px;
+
+  label {
+    color: #344054;
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .datepicker {
+    outline: none;
+    height: 40px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    padding-left: 12px;
+    font-size: 16px;
+    color: #667085; 
+    background-color: transparent;
+
+    &::placeholder {
+      color: #98a2b3;
     }
 
-    .datepicker {
-      outline: none;
-      height: 44px;
-      border: 1px solid #d0d5dd;
-      border-radius: 8px;
-      padding-left: 12px;
-      font-size: 16px;
-      color: #667085;
-      background-color: transparent;
-
-      &::placeholder {
-        color: #98a2b3;
-      }
-
-      input::placeholder {
-        color: #98a2b3;
-      }
-    }
-
-    .default {
-      border: 1px solid #d0d5dd !important;
-    }
-
-    .error {
-      border: 1px solid #eb5757 !important;
-    }
-
-    .edited {
-      border: 1px solid #ff830080 !important;
-    }
-
-    :global {
-      .ant-picker-focused {
-        box-shadow: none;
-        border: 1px solid #ff830080;
-      }
-    }
-
-    .error_message2 {
-      font-size: 14px;
-      color: #eb5757;
-    }
-
-    .info {
-      font-size: 14px;
-      color: #475467;
+    input::placeholder {
+      color: #98a2b3;
     }
   }
+
+  .error {
+    border: 1px solid #eb5757 !important;
+    
+    :global {
+      .ant-picker-input > input {
+        color: #eb5757 !important; /* Red text color for error state */
+      }
+    }
+  }
+
+  :global {
+    .ant-picker {
+      height: 43px !important;
+      border-radius: 8px;
+    }
+
+    .ant-picker-input > input {
+      height: 40px !important;
+      line-height: 52px;
+      font-size: 16px;
+      padding: 0 1px;
+      color: #667085; /* Default text color */
+    }
+
+    .ant-picker-focused {
+      box-shadow: none;
+      border: 1px solid #ff830080;
+    }
+  }
+
+  .default {
+    border: 1px solid #d0d5dd !important;
+  }
+
+  .edited {
+    border: 1px solid #ff830080 !important;
+  }
+
+  .error_message2 {
+    font-size: 14px;
+    color: #eb5757;
+  }
+
+  .info {
+    font-size: 14px;
+    color: #667085;
+  }
+}
