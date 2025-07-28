@@ -598,25 +598,25 @@ const UserProfile = () => {
     setIsSubmit(false);
     setIsSearched(false);
     window.scrollTo(0, 0);
-      setTimeout(() => {
-    if (topRef.current) {
-      topRef.current.scrollIntoView({
-        // behavior: 'smooth',
-        // block: 'start',
-        // inline: 'nearest'
-      });
-    }
-  }, 50);
+    setTimeout(() => {
+      if (topRef.current) {
+        topRef.current.scrollIntoView({
+          // behavior: 'smooth',
+          // block: 'start',
+          // inline: 'nearest'
+        });
+      }
+    }, 50);
   };
 
   const getCardTypeDisplayValue = (cardType) => {
     return cardType === "SIMPLE" ? "Standart" :
       cardType === "CLASSIC" ? "Klassik" :
-        cardType; 
+        cardType;
   };
 
   return (
-    
+
     <>
       <div ref={topRef} className={styles.userProfileBox}>
         <FormHeader headingText="Müştəri Profili" />
@@ -911,7 +911,7 @@ const UserProfile = () => {
 
 
                     <div className={styles.inputContainer}>
-                      <CustomPhoneInput
+                      {/* <CustomPhoneInput
                         name="mobile"
                         label="Mobil nömrə"
                         value={formInputsAdmin.mobile}
@@ -938,7 +938,41 @@ const UserProfile = () => {
                           dispatch(setFormInputsAdmin(updatedInputs));
                         }}
                         required
+                      /> */}
+
+
+                      <CustomPhoneInput
+                        name="mobile"
+                        label="Mobil nömrə"
+                        value={formInputsAdmin.mobile}
+                        onChange={(e) => {
+                          const onlyNumbers = e.target.value.replace(/\D/g, "").slice(0, 7);
+                          const updatedInputs = { ...formInputsAdmin, mobile: onlyNumbers };
+                          dispatch(setFormInputsAdmin(updatedInputs));
+
+                          if (onlyNumbers.length > 0) {
+                            setMobileErrorState("mobile", false);
+                          }
+                        }}
+                        error={showErrors && mobileErrors.mobile}
+                        errorMessage={
+                          !formInputsAdmin.mobile
+                            ? "Mobil nömrəni daxil edin"
+                            : "Mobil nömrə mövcud deyil"
+                        }
+                        placeholder="Mobil nömrə"
+                        indexName="mobileIndex"
+                        indexValue={formInputsAdmin.mobileIndex}
+                        indexChange={(e) => {
+                          const updatedInputs = {
+                            ...formInputsAdmin,
+                            [e.target.name]: e.target.value, 
+                          };
+                          dispatch(setFormInputsAdmin(updatedInputs));
+                        }}
+                        required
                       />
+
                     </div>
 
                   </div>
@@ -1217,7 +1251,7 @@ const UserProfile = () => {
 
                   <div className={styles.inputRow}>
                     <div className={styles.inputContainer}>
-                      <CustomPhoneInput
+                      {/* <CustomPhoneInput
                         name="mobile"
                         label="Mobil nömrə"
                         value={formInputsAdmin.mobile}
@@ -1242,7 +1276,40 @@ const UserProfile = () => {
                           dispatch(setFormInputsAdmin(updatedInputs));
                         }}
                         required
+                      /> */}
+
+                      <CustomPhoneInput
+                        name="mobile"
+                        label="Mobil nömrə"
+                        value={formInputsAdmin.mobile}
+                        onChange={(e) => {
+                          const onlyNumbers = e.target.value.replace(/\D/g, "").slice(0, 7);
+                          const updatedInputs = { ...formInputsAdmin, mobile: onlyNumbers };
+                          dispatch(setFormInputsAdmin(updatedInputs));
+
+                          if (onlyNumbers.length > 0) {
+                            setMobileErrorState("mobile", false);
+                          }
+                        }}
+                        error={showErrors && mobileErrors.mobile}
+                        errorMessage={
+                          !formInputsAdmin.mobile
+                            ? "Mobil nömrəni daxil edin"
+                            : "Mobil nömrə mövcud deyil"
+                        }
+                        placeholder="Mobil nömrə"
+                        indexName="mobileIndex"
+                        indexValue={formInputsAdmin.mobileIndex}
+                        indexChange={(e) => {
+                          const updatedInputs = {
+                            ...formInputsAdmin,
+                            [e.target.name]: e.target.value,
+                          };
+                          dispatch(setFormInputsAdmin(updatedInputs));
+                        }}
+                        required
                       />
+
                     </div>
                     <div className={styles.inputContainer}>
                       <CustomPhoneInput

@@ -266,8 +266,9 @@ const Login = () => {
   return (
     <div className={styles.loginStart}>
       <Helmet>
-        <link rel="icon" type="image/png" href="../../public/favicon.png" />
+        <link rel="icon" type="image/png" href="/neptun-icon.png" sizes="512x512" />
       </Helmet>
+      
       <div className={styles.main}>
         <form onSubmit={handleSubmit} className={styles.login_wrapper}>
           <img src="/logo.png" alt="" />

@@ -127,6 +127,8 @@ const Banner = () => {
         TableHeading={TableHeading}
         TableBody={TableBody}
         getData={getData}
+
+        
       />
       <ViewImage
         currentItem={currentItem}

@@ -311,7 +311,6 @@
       padding-left: 20px;
     }
 
-//  DOLU 
     .ozCode52023[data-has-ozcode4="true"] img,
     .ozCode52003[data-has-ozcode4="true"] img {
       transform: scaleX(1);
@@ -319,7 +318,7 @@
 
     }
 
-  //  Bos
+
     .ozCode52023:not([data-has-ozcode4]) img,
     .ozCode52003:not([data-has-ozcode4]) img {
       flex-direction: row-reverse;

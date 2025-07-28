@@ -34,7 +34,7 @@ const RoleBasedRoute = ({ children, allowedRoles }) => {
     userInfo.role.permissions.includes(role)
   );
   if (!hasPermission) {
-    return <Navigate to="/admn/notifications" replace />;
+    return <Navigate to="/admn/login" replace />;
   }
 
   return children;

@@ -25,7 +25,7 @@ function App() {
 
       <Toaster />
       <Helmet>
-        <link rel="icon" type="image/png" href="../public/favicon.png" sizes="56x56" />
+        <link rel="icon" type="image/png" href="/neptun-icon.png" sizes="512x512" />
 
       </Helmet>
     </>
