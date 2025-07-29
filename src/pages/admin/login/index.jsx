@@ -5,8 +5,9 @@
 //   setEye,
 //   setLoginInputs,
 // } from "../../../redux/reducers/authSlice";
-// import { LoginRequest } from "../../../redux/actions/authAction";
+// import { LoginRequest, GetMyInformation } from "../../../redux/actions/authAction";
 // import { useEffect } from "react";
+// import { useNavigate } from "react-router-dom";
 // import { resetStates } from "../../../redux/reset";
 // import styles from "./style.module.scss";
 // import { Button } from "@mui/material";
@@ -17,20 +18,24 @@
 // const themeSubmit = createTheme({
 //   palette: {
 //     ochre: {
-//       main: "#FF8300",
-//       light: "#FF8300",
-//       dark: "#FF8300",
-//       contrastText: "#FFF",
+//       main: "#FF8300", light: "#FF8300", dark: "#FF8300", contrastText: "#FFF",
 //     },
 //   },
 // });
 
+// const permissionRoutes = {
+//   ADMIN: "/admn/admins",
+//   NOTIFICATIONS: "/admn/notifications",
+//   STATIC_DATA: "/admn/static-data",
+//   BRANCH_COORDINATES: "/admn/markets",
+//   WALLET_FILE: "/admn/banner",
+//   CUSTOMER_INFORMATION: "/admn/userprofile",
+// };
+
 // const Login = () => {
 //   const dispatch = useDispatch();
-
-//   const { loginInputs, loading, errors, eye } = useSelector(
-//     (store) => store.auth
-//   );
+//   const navigate = useNavigate();
+//   const { loginInputs, loading, errors, eye } = useSelector((store) => store.auth);
 
 //   const handleChangeInputValue = (e) => {
 //     const { name, value } = e.target;
@@ -38,17 +43,30 @@
 //     dispatch(setLoginInputs({ ...loginInputs, [name]: value }));
 //   };
 
-//   const loginRequest = () => {
-//     if (loading) return;
+//   const loginRequest = async () => {
 //     const newErrors = {
 //       userName: !loginInputs.userName,
 //       password: !loginInputs.password,
 //     };
 //     dispatch(setErrors(newErrors));
-//     if (newErrors.userName || newErrors.password) {
-//       return;
+//     if (newErrors.userName || newErrors.password) return;
+
+//     try {
+//       const res = await dispatch(LoginRequest(loginInputs)).unwrap();
+//       localStorage.setItem("admin_access_token", res);
+
+//       const userInfo = await dispatch(GetMyInformation()).unwrap();
+//       const permissions = userInfo?.role?.permissions || [];
+//       const firstPerm = permissions.find((perm) => permissionRoutes[perm]);
+
+//       if (firstPerm) {
+//         navigate(permissionRoutes[firstPerm]);
+//       } else {
+//         dispatch(setErrors({ general: "İcazəniz yoxdur" }));
+//       }
+//     } catch (error) {
+//       dispatch(setErrors({ general: error }));
 //     }
-//     dispatch(LoginRequest(loginInputs));
 //   };
 
 //   const handleSubmit = (e) => {
@@ -57,48 +75,23 @@
 //   };
 
 //   useEffect(() => {
-//     if (errors.general) {
-//       dispatch(
-//         setLoginInputs({
-//           userName: "",
-//           password: "",
-//         })
-//       );
-//       dispatch(
-//         setErrors({
-//           userName: false,
-//           password: false,
-//           general: errors.general, 
-//         })
-//       );
-//     }
-//   }, [errors.general, dispatch]);
-
-//   useEffect(() => {
 //     dispatch(resetStates());
 //     localStorage.clear();
-//   }, []);
+//   }, [dispatch]);
 
 //   return (
 //     <div className={styles.loginStart}>
 //       <Helmet>
-//         <link
-//           rel="icon"
-//           type="image/png"
-//           href="../../../public/favicon.png"
-//           sizes="56x56"
-//         />
+//         <link rel="icon" type="image/png" href="/neptun-icon.png" sizes="512x512" />
 //       </Helmet>
+      
 //       <div className={styles.main}>
 //         <form onSubmit={handleSubmit} className={styles.login_wrapper}>
 //           <img src="/logo.png" alt="" />
 //           <h1>Daxil ol</h1>
 //           <p>Xoş Gəlmişsiniz!</p>
-
-//           {errors.general && (
-//             <div className={styles.generalError}>{errors.general}</div>
-//           )}
-
+//           {errors.general && <div className={styles.generalError}>{errors.general}</div>}
+          
 //           <div className={styles.input_wrapper}>
 //             <label htmlFor="userName">İstifadəçi adı</label>
 //             <input
@@ -109,18 +102,10 @@
 //               value={loginInputs.userName}
 //               onChange={handleChangeInputValue}
 //               className={`${styles.input} ${
-//                 errors.userName
-//                   ? styles.error
-//                   : loginInputs.userName
-//                   ? styles.active
-//                   : ""
+//                 errors.userName ? styles.error : loginInputs.userName ? styles.active : ""
 //               }`}
 //             />
-//             {errors.userName && (
-//               <span className={styles.errorMessage}>
-//                 İstifadəçi adını daxil edin
-//               </span>
-//             )}
+//             {errors.userName && <span className={styles.errorMessage}>İstifadəçi adını daxil edin</span>}
 //           </div>
 
 //           <div className={styles.input_wrapper}>
@@ -134,22 +119,12 @@
 //                 value={loginInputs.password}
 //                 onChange={handleChangeInputValue}
 //                 className={`${styles.input} ${
-//                   errors.password
-//                     ? styles.error
-//                     : loginInputs.password
-//                     ? styles.active
-//                     : ""
+//                   errors.password ? styles.error : loginInputs.password ? styles.active : ""
 //                 }`}
 //               />
-//               <img
-//                 src={eye ? "/eye-open.svg" : "/eye-closed.svg"}
-//                 alt="eye"
-//                 onClick={() => dispatch(setEye(!eye))}
-//               />
+//               <img src={eye ? "/eye-open.svg" : "/eye-closed.svg"} alt="eye" onClick={() => dispatch(setEye(!eye))} />
 //             </div>
-//             {errors.password && (
-//               <span className={styles.errorMessage}>Şifrənizi daxil edin</span>
-//             )}
+//             {errors.password && <span className={styles.errorMessage}>Şifrənizi daxil edin</span>}
 //           </div>
 
 //           <ThemeProvider theme={themeSubmit}>
@@ -178,8 +153,6 @@
 // };
 
 // export default Login;
-
-
 
 
 
@@ -219,7 +192,7 @@ const permissionRoutes = {
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { loginInputs, loading, errors, eye } = useSelector((store) => store.auth);
+  const { loginInputs, loading, errors, eye, auth } = useSelector((store) => store.auth);
 
   const handleChangeInputValue = (e) => {
     const { name, value } = e.target;
@@ -337,4 +310,3 @@ const Login = () => {
 };
 
 export default Login;
-
