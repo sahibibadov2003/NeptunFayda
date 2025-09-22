@@ -205,7 +205,7 @@ const UserProfile = () => {
     }
 
     if (name === "email") {
-      const updatedInputs = { ...formInputsAdmin, [name]: value };
+      const updatedInputs = { ...formInputsAdmin, [name]: value }; 
       dispatch(setFormInputsAdmin(updatedInputs));
 
       if (value) {
@@ -288,130 +288,6 @@ const UserProfile = () => {
       .join("");
   }
 
-  // const handleSubmit2 = async (e) => {
-  //   e.preventDefault();
-  //   if (localLoading) return;
-
-  //   setErrorState('showErrors', true);
-
-  //   let hasErrors = false;
-
-  //   const mobileValidation = {
-  //     mobile: !formInputsAdmin.mobile || formInputsAdmin.mobile.length !== 7,
-  //     mobile2: formInputsAdmin.mobile2 && formInputsAdmin.mobile2.length !== 7,
-  //     mobile3: formInputsAdmin.mobile3 && formInputsAdmin.mobile3.length !== 7
-  //   };
-
-  //   if (mobileValidation.mobile || mobileValidation.mobile2 || mobileValidation.mobile3) {
-  //     setErrorState('mobileErrors', mobileValidation);
-  //     hasErrors = true;
-  //   }
-
-  //   const requiredFields = formInputsAdmin.cardType === "CLASSIC"
-  //     ? ["name", "surname", "cardType", "groupCode", "birthday", "mobile", "address", "city", "pin"]
-  //     : ["name", "surname", "cardType", "groupCode", "birthday", "mobile", "address", "city"];
-
-  //   requiredFields.forEach((field) => {
-  //     if (field === "name" && (!formInputsAdmin[field] || !formInputsAdmin[field].trim())) {
-  //       setErrorState('nameError', true);
-  //       hasErrors = true;
-  //     }
-  //     if (field === "surname" && (!formInputsAdmin[field] || !formInputsAdmin[field].trim())) {
-  //       setErrorState('surnameError', true);
-  //       hasErrors = true;
-  //     }
-  //     if (field === "address" && (!formInputsAdmin[field] || !formInputsAdmin[field].trim())) {
-  //       setErrorState('addressError', true);
-  //       hasErrors = true;
-  //     }
-  //     if (field === "birthday" && !formInputsAdmin[field]) {
-  //       setErrorState('birthdayError', true);
-  //       hasErrors = true;
-  //     }
-  //     if (field === "city" && (!formInputsAdmin[field] || formInputsAdmin[field] === 'ŞƏHƏR')) {
-  //       setErrorState('cityError', true);
-  //       hasErrors = true;
-  //     }
-  //   });
-
-  //   if (formInputsAdmin.cardType === "CLASSIC") {
-  //     const hasLetters = /[A-Z]/.test(formInputsAdmin.pin);
-  //     const hasNumbers = /[0-9]/.test(formInputsAdmin.pin);
-  //     const isFinValid = formInputsAdmin.pin &&
-  //       formInputsAdmin.pin.length === 7 &&
-  //       hasLetters &&
-  //       hasNumbers;
-
-  //     if (!isFinValid) {
-  //       setErrorState('finError', true);
-  //       hasErrors = true;
-  //     }
-  //   }
-
-  //   if (!formInputsAdmin.gender) {
-  //     setErrorState('genderError', true);
-  //     hasErrors = true;
-  //   }
-
-  //   if (formInputsAdmin.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formInputsAdmin.email)) {
-  //     setErrorState('emailError', true);
-  //     hasErrors = true;
-  //   }
-
-  //   if (hasErrors) {
-  //     return;
-  //   }
-
-  //   setLocalLoading(true);
-
-  //   try {
-  //     await new Promise((resolve) => setTimeout(resolve, 1000));
-
-  //     const processedName = formInputsAdmin.name;
-  //     const processedSurname = formInputsAdmin.surname;
-
-  //     const filteredFormInputs = {
-  //       name: convertRussianToAzerbaijani(processedName),
-  //       surname: convertRussianToAzerbaijani(processedSurname),
-  //       cardType: formInputsAdmin.cardType,
-  //       groupCode: formInputsAdmin.groupCode,
-  //       birthday: formInputsAdmin.birthday,
-  //       mobile: "994" + formInputsAdmin.mobileIndex + formInputsAdmin.mobile,
-  //       city: formInputsAdmin.city,
-  //       address: formInputsAdmin.address,
-  //       gender: formInputsAdmin.gender,
-  //     };
-
-  //     if (formInputsAdmin.cardType === "CLASSIC") {
-  //       filteredFormInputs.pin = formInputsAdmin.pin.toUpperCase();
-  //     }
-
-  //     filteredFormInputs.mobile2 = formInputsAdmin.mobile2
-  //       ? "994" + formInputsAdmin.mobileIndex2 + formInputsAdmin.mobile2
-  //       : "";
-
-  //     filteredFormInputs.mobile3 = formInputsAdmin.mobile3
-  //       ? "994" + formInputsAdmin.mobileIndex3 + formInputsAdmin.mobile3
-  //       : "";
-
-  //     filteredFormInputs.email = formInputsAdmin.email || "";
-
-  //     const adminToken = localStorage.getItem("admin_access_token");
-
-  //     await dispatch(
-  //       UpdateCustomerForAdmin([
-  //         { ...filteredFormInputs, cardNo: formInputsAdmin.cardNo },
-  //         adminToken,
-  //       ])
-  //     );
-
-  //     setIsSubmit(true);
-  //     setIsUserEditVisible(true);
-  //     resetAllErrors();
-  //   } finally {
-  //     setLocalLoading(false);
-  //   }
-  // };
 
   const handleSubmit2 = async (e) => {
     e.preventDefault();
@@ -590,6 +466,7 @@ const UserProfile = () => {
   };
 
   const handleModalClose = () => {
+    
     dispatch(setIsEdit(false));
     setIsUserEditVisible(false);
     setSearchCard("");
@@ -657,14 +534,15 @@ const UserProfile = () => {
                     outline: "none",
                     padding: "4px 0 4px 12px",
                     marginRight: "8px",
-                    height: "24px"
+                    height: "24px",
+                    marginTop: "1px"
                   }}
                   onClick={() => setIsSearched(true)}
                 >
                   <IoSearchOutline size={18} />
                 </button>
 
-                <input
+                <input className={styles.inputUserP}
                   type="tel"
                   value={searchCard}
                   onChange={(e) => {

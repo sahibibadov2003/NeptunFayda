@@ -44,3 +44,9 @@ input[type="number"]::-webkit-outer-spin-button {
   top: 0;
   width: 280px;
 }
+.overflowUserPage{
+  @media (max-width: 402px) {
+    width: 250px;
+    top: 0;
+  }
+}

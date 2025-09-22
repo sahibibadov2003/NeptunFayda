@@ -356,7 +356,7 @@ const AddNotification = () => {
   };
 
   const getInputClass = (field) => {
-    if (id) return ""; // Edit rejimində heç bir border rəngi olmasın
+    if (id) return ""; 
     if (errors[field]) return styles.error;
     if (formInputs[field]) return styles.success;
     return "";

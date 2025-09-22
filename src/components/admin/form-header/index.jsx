@@ -38,7 +38,7 @@ const FormHeader = ({
             variant="contained"
             sx={{
               textTransform: "none",
-              minWidth: width,
+              // minWidth: width,
               fontFamily: "'Inter', serif",
               height: "40px",
               fontSize: "14px",
@@ -51,7 +51,7 @@ const FormHeader = ({
             }}
           >
             <img src={buttonImage} alt="" />
-            <span>{buttonText}</span>
+            <span className={styles.customBtn}>{buttonText}</span>
 
           </Button>
         </ThemeProvider>

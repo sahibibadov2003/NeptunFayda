@@ -1,11 +1,94 @@
+// .main {
+//   width: 487px;
+//   height: 212px;
+//   border-radius: 16px;
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   padding: 12px 12px 32px 12px;
+//   @media (max-width:402px) {
+//     width: 300px;
+//     height: 150px;
+//     padding: 0px;
+    
+//   }
+//   .quit {
+//     align-self: flex-end;
+//     width: 40px;
+//     height: 40px;
+//     border-radius: 50%;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     cursor: pointer;
+//     &:hover {
+//       background-color: #06060614;
+//     }
+//   }
+
+//   h1 {
+//     font-weight: 700;
+//     font-size: 22px;
+//     color: #241a04;
+//     margin: 12px 0px 24px 0;
+//   }
+//   .buttons {
+//     display: flex;
+//     gap: 16px;
+
+//   }
+
+
+//  @media (max-width: 402px) {
+//     width: 300px;
+//     height: auto;
+//     padding: 16px;
+
+//     .quit {
+//       width: 32px;
+//       height: 32px;
+
+//       img {
+//         padding: 6px;
+//         width: 100%;
+//         height: 100%;
+//       }
+//     }
+
+//     h1 {
+//       font-size: 18px;
+//       margin: 8px 0 16px;
+//     }
+
+//     .buttons {
+//       flex-direction: row;
+//       flex-wrap: nowrap;
+//       justify-content: space-between;
+//       width: 100%;
+
+//       button {
+//         min-width: unset;
+//         width: 48%;
+//         height: 44px;
+//         font-size: 13px;
+//         padding: 0;
+//       }
+//     }
+//   }
+// }
+
+
+
 .main {
   width: 487px;
-  height: 212px;
+  height: auto;
   border-radius: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 12px 12px 32px 12px;
+  overflow: hidden;
+
   .quit {
     align-self: flex-end;
     width: 40px;
@@ -15,6 +98,7 @@
     justify-content: center;
     align-items: center;
     cursor: pointer;
+
     &:hover {
       background-color: #06060614;
     }
@@ -25,9 +109,42 @@
     font-size: 22px;
     color: #241a04;
     margin: 12px 0px 24px 0;
+    text-align: center;
   }
+
   .buttons {
     display: flex;
     gap: 16px;
+    justify-content: center;
+    flex-wrap: nowrap;
+
+    button {
+      min-width: 187px; 
+      height: 56px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: "Inter", serif;
+    }
+  }
+}
+
+
+@media (max-width: 402px) {
+  .main {
+    width: 370px;     
+    height: auto;
+    max-height: none;
+    overflow: hidden;
+    padding: 16px;
+  }
+
+  .buttons {
+    flex-direction: row;
+    gap: 12px;
+
+    button {
+      min-width: 160px !important; 
+    }
   }
 }

@@ -5,13 +5,15 @@ import toast from "react-hot-toast";
 import CustomAlertPopup from "../../../components/admin/custom-alert-popup";
 import { useNavigate } from "react-router-dom";
 import SimpleBackdrop from "../../../components/loader";
+import styles from "./style.module.scss";
+
 
 const Markets = () => {
   const navigate = useNavigate();
 
   const TableHeading = () => {
     return (
-      <tr>
+      <tr className={styles.thMarkets}>
         <th style={{ width: "35%" }}>Filial</th>
         <th style={{ width: "20%" }}>Longitude</th>
         <th style={{ width: "20%" }}>Latitude</th>
@@ -22,19 +24,53 @@ const Markets = () => {
 
   const TableBody = () => {
     return data.map((item, index) => (
-      <tr key={index}>
-        <td>{item.name}</td>
-        <td>{item.longitude}</td>
-        <td>{item.latitude}</td>
-        <td>
-          <div
-            style={{
-              display: "flex",
-              height: "100%",
-              gap: "24px",
-              alignItems: "center",
-            }}
-          >
+      <>
+        <tr key={index} className={styles.marketsCard}>
+          <td>{item.name}</td>
+          <td>{item.longitude}</td>
+          <td>{item.latitude}</td>
+          <td>
+            <div
+              style={{
+                display: "flex",
+                height: "100%",
+                gap: "24px",
+                alignItems: "center",
+              }}
+            >
+              <img
+                src="/delete.svg"
+                alt=""
+                width={17}
+                onClick={() => setDeleteItem(item.id)}
+              />
+              <img
+                src="/edit.svg"
+                alt=""
+                width={17}
+                onClick={() =>
+                  !item.sent && navigate(`/admn/markets/${item.id}`)
+                }
+              />
+            </div>
+          </td>
+        </tr>
+        <div key={`mobile-${index}`} className={styles.responsiveCard}>
+          <div className={styles.inforWrapper}>
+            <div className={styles.infoRow}>
+              <span className={styles.label}>Filial</span>
+              <span className={styles.value}>{item.name}</span>
+            </div>
+          <div className={styles.infoRow}>
+            <span className={styles.label}>Longitude</span>
+            <span className={styles.value}>{item.longitude}</span>
+          </div>
+          <div className={styles.infoRow}>
+            <span className={styles.label}>Latitude</span>
+            <span className={styles.value}>{item.latitude}</span>
+          </div>
+           </div>
+          <div className={styles.actions}>
             <img
               src="/delete.svg"
               alt=""
@@ -50,8 +86,8 @@ const Markets = () => {
               }
             />
           </div>
-        </td>
-      </tr>
+        </div>
+      </>
     ));
   };
 

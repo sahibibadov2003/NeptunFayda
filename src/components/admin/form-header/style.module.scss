@@ -24,3 +24,28 @@
   color: #101828;
 
 }
+// @media (max-width: 402px) {
+//   .customBtn {
+//     display: none !important;
+//   }
+//   .header{
+//     height: 73px;
+//     border: 1px solid #d0d5dd;
+//   }
+// }
+@media (max-width: 402px) {
+  .customBtn {
+    display: none !important;
+  }
+
+  .header {
+    height: 73px;
+    border: none; 
+    border-bottom: 1px solid #d0d5dd; 
+  }
+}
+@media (max-width: 402px) {
+  .bannerAddP {
+    display: none !important;
+  }
+}

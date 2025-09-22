@@ -1,117 +1,4 @@
 
-// .wrapper {
-//   display: flex;
-//   flex-direction: column;
-//   width: 100%;
-//   gap: 4px;
-
-//   label {
-//     color: #344054;
-//     font-weight: 500;
-//     font-size: 14px;
-    
-//     .requiredAsterisk {
-//       color: inherit;
-//       margin-left: 4px;
-//     }
-//   }
-
-//   .datepickerContainer {
-//     position: relative;
-
-//     &:global(.ant-picker) {
-//       border-color: inherit;
-//     }
-
-//     &.errorBorder {
-//       :global {
-//         .ant-picker {
-//           border-color: #eb5757 !important;
-          
-//           .ant-picker-input > input {
-//             color: #667085 !important;
-//           }
-          
-//           .ant-picker-suffix {
-//             color: rgba(0, 0, 0, 0.25) !important;
-//           }
-          
-//           .ant-picker-clear {
-//             color: rgba(0, 0, 0, 0.25) !important;
-//             background: transparent !important;
-//           }
-//         }
-//       }
-//     }
-//   }
-
-//   .datepickerInput {
-//     width: 100%;
-    
-//     :global {
-//       .ant-picker {
-//         height: 44px;
-//         border-radius: 8px;
-//         border: 1px solid #d0d5dd;
-//         padding: 8px 12px;
-//         transition: all 0.2s;
-        
-//         &-input {
-//           height: 100%;
-          
-//           > input {
-//             height: 100%;
-//             font-size: 16px;
-//             color: #667085;
-//             padding: 0;
-            
-//             &::placeholder {
-//               color: #98a2b3;
-//             }
-//           }
-//         }
-        
-//         &:hover {
-//           border-color: #ff8300;
-//         }
-        
-//         &-focused {
-//           border-color: #ff8300;
-//           box-shadow: none;
-//         }
-//       }
-//     }
-//   }
-
-//   .errorMessage {
-//     font-size: 14px;
-//     color: #eb5757;
-//     margin-top: 4px;
-//     font-style: italic;
-//   }
-
-//   .infoMessage {
-//     font-size: 14px;
-//     color: #667085;
-//     margin-top: 4px;
-//   }
-// }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .wrapper {
   display: flex;
   flex-direction: column;
@@ -122,102 +9,215 @@
     color: #344054;
     font-weight: 500;
     font-size: 14px;
-
+    
     .requiredAsterisk {
       color: inherit;
       margin-left: 4px;
     }
   }
-}
 
-.requiredAsterisk {
-  color: #344054;
-  margin-left: 4px;
-}
+  .datepickerContainer {
+    position: relative;
 
-.datepickerContainer {
-  display: flex;
-  align-items: center;
-  position: relative;
-  width: 100%; 
-  height: 44px;
-  border: 1px solid #d0d5dd;
-  border-radius: 8px;
-  background: white;
-  padding: 4px 8px;
-  transition: border-color 0.2s ease;
-}
+    &:global(.ant-picker) {
+      border-color: inherit;
+    }
 
-.errorBorder {
-  border: 1px solid #eb5757 !important;
-}
-
-.focusedOrange {
-  border: 1px solid #ff8300 !important;
-}
-
-.focusedGrey {
-  border: 1px solid #d0d5dd !important;
-}
-
-.datepickerInput {
-  width: 100%;
-  height: 100%;
-  font-size: 16px;
-  padding: 10px 14px;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #667085;
-  margin-left: -9px;
-
-  &::placeholder {
-    color: #98a2b3;
+    &.errorBorder {
+      :global {
+        .ant-picker {
+          border-color: #eb5757 !important;
+          
+          .ant-picker-input > input {
+            color: #667085 !important;
+          }
+          
+          .ant-picker-suffix {
+            color: rgba(0, 0, 0, 0.25) !important;
+          }
+          
+          .ant-picker-clear {
+            color: rgba(0, 0, 0, 0.25) !important;
+            background: transparent !important;
+          }
+        }
+      }
+    }
   }
 
-  &:disabled {
-    background-color: #f5f5f5;
-    color: #aaa;
-    cursor: not-allowed;
+  .datepickerInput {
+    width: 100%;
+    
+    :global {
+      .ant-picker {
+        height: 44px;
+        border-radius: 8px;
+        border: 1px solid #d0d5dd;
+        padding: 8px 12px;
+        transition: all 0.2s;
+        
+        &-input {
+          height: 100%;
+          
+          > input {
+            height: 100%;
+            font-size: 16px;
+            color: #667085;
+            padding: 0;
+            
+            &::placeholder {
+              color: #98a2b3;
+            }
+          }
+        }
+        
+        &:hover {
+          border-color: #ff8300;
+        }
+        
+        &-focused {
+          border-color: #ff8300;
+          box-shadow: none;
+        }
+      }
+    }
+  }
+
+  .errorMessage {
+    font-size: 14px;
+    color: #eb5757;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .infoMessage {
+    font-size: 14px;
+    color: #667085;
+    margin-top: 4px;
   }
 }
 
-.icon {
-  position: absolute;
-  right: 8px;
-  font-size: 20px;
-  color: #344054;
-  cursor: pointer;
 
-  &:hover {
-    color: #344054;
-  }
 
-  &.disabled {
-    cursor: not-allowed;
-    color: #aaa;
-  }
-}
 
-.calendarPopup {
-  position: absolute;
-  top: 100%;
-  z-index: 9999;
-  background: white;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
-  border-radius: 8px;
-  margin-top: 4px;
-}
 
-.errorMessage {
-  font-size: 14px;
-  color: #eb5757;
-  margin-top: 4px;
-  font-style: italic;
-}
 
-.infoMessage {
-  font-size: 14px;
-  color: #667085;
-  margin-top: 4px;
-}
+
+
+
+
+
+
+
+
+
+
+// .wrapper {
+//   display: flex;
+//   flex-direction: column;
+//   width: 100%;
+//   gap: 4px;
+
+//   label {
+//     color: #344054;
+//     font-weight: 500;
+//     font-size: 14px;
+
+//     .requiredAsterisk {
+//       color: inherit;
+//       margin-left: 4px;
+//     }
+//   }
+// }
+
+// .requiredAsterisk {
+//   color: #344054;
+//   margin-left: 4px;
+// }
+
+// .datepickerContainer {
+//   display: flex;
+//   align-items: center;
+//   position: relative;
+//   width: 100%; 
+//   height: 44px;
+//   border: 1px solid #d0d5dd;
+//   border-radius: 8px;
+//   background: white;
+//   padding: 4px 8px;
+//   transition: border-color 0.2s ease;
+// }
+
+// .errorBorder {
+//   border: 1px solid #eb5757 !important;
+// }
+
+// .focusedOrange {
+//   border: 1px solid #ff8300 !important;
+// }
+
+// .focusedGrey {
+//   border: 1px solid #d0d5dd !important;
+// }
+
+// .datepickerInput {
+//   width: 100%;
+//   height: 100%;
+//   font-size: 16px;
+//   padding: 10px 14px;
+//   border: none;
+//   outline: none;
+//   background: transparent;
+//   color: #667085;
+//   margin-left: -9px;
+
+//   &::placeholder {
+//     color: #98a2b3;
+//   }
+
+//   &:disabled {
+//     background-color: #f5f5f5;
+//     color: #aaa;
+//     cursor: not-allowed;
+//   }
+// }
+
+// .icon {
+//   position: absolute;
+//   right: 8px;
+//   font-size: 20px;
+//   color: #344054;
+//   cursor: pointer;
+
+//   &:hover {
+//     color: #344054;
+//   }
+
+//   &.disabled {
+//     cursor: not-allowed;
+//     color: #aaa;
+//   }
+// }
+
+// .calendarPopup {
+//   position: absolute;
+//   top: 100%;
+//   z-index: 9999;
+//   background: white;
+//   box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+//   border-radius: 8px;
+//   margin-top: 4px;
+// }
+
+// .errorMessage {
+//   font-size: 14px;
+//   color: #eb5757;
+//   margin-top: 4px;
+//   font-style: italic;
+// }
+
+// .infoMessage {
+//   font-size: 14px;
+//   color: #667085;
+//   margin-top: 4px;
+// }

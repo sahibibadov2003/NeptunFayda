@@ -12,4 +12,8 @@
       border-top: 1px solid #eaecf0;
     }
   }
-  
+  @media (max-width: 402px) {
+  .container {
+    border-radius: 0;
+  }
+}

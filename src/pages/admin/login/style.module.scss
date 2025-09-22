@@ -270,3 +270,9 @@
   padding-left: 4px;
   font-style: italic;
 }
+@media (max-width: 402px) {
+  .login_wrapper {
+    width: 370px !important;
+    height: 501px !important;
+  }
+}

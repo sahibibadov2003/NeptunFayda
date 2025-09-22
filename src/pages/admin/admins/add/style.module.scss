@@ -79,3 +79,10 @@
   margin-top: 21px;
   width: 100%;
 }
+
+@media (max-width: 402px) {
+  .container {
+    border-radius: 0;  
+    height: 750px;     
+  }
+}

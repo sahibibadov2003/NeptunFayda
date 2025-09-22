@@ -3,12 +3,14 @@ import styles from "./style.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { setAuth } from "../../../redux/reducers/authSlice";
 import { Dropdown, Space } from "antd";
-const Header = () => {
+const Header = ({ onMenuClick }) => {
   const { userInfo } = useSelector((store) => store.auth);
   const dispatch = useDispatch();
+
   const logOut = () => {
     dispatch(setAuth(false));
   };
+
   const items = [
     {
       label: (
@@ -20,13 +22,17 @@ const Header = () => {
       key: "0",
     },
   ];
+
   return (
     <header className={styles.header}>
-      <Dropdown
-        menu={{ items }}
-        trigger={["click"]}
-        overlayClassName="custom-dropdown"
-      >
+      <div className={styles.tion}>
+        <div className={styles.hamburger} onClick={onMenuClick}>
+          <img src="/menu.svg" alt="Hamburger Menu" />
+        </div>
+        <img src="/logo.png" alt="Neptun Logo" className={styles.logo} />
+      </div>
+
+      <Dropdown menu={{ items }} trigger={["click"]} overlayClassName="custom-dropdown">
         <Space>
           <div className={styles.profile_menu}>
             {(userInfo.name ?? "").slice(0, 1)}

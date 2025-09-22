@@ -203,6 +203,7 @@ const AddAdmin = () => {
 
   return (
     <>
+    
       <div className={styles.container}>
         <FormHeader
           buttonText="Geri"
@@ -239,7 +240,7 @@ const AddAdmin = () => {
               value={formInputs.role?.name || ""}
               onChange={handleChange}
               label="İstifadəçi qrupu"
-              activeSelect={roleTouched ? 1 : 0}  // dəyişiklik olanda narıncı border
+              activeSelect={roleTouched ? 1 : 0}  
               placeholder="İstifadəçi qrupu"
               width="100%"
               popupHeight="92px"
