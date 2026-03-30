@@ -109,7 +109,7 @@ const AddAdmin = () => {
     if (name === "role") {
       const selected = roles.find(r => r.name === value) || null;
       setFormInputs(prev => ({ ...prev, role: selected }));
-      setRoleTouched(true); // dəyişiklik oldu
+      setRoleTouched(true); 
     } else if (name === "logoId") {
       setFoundUsername("");
       setLogoIdToastShown(false);

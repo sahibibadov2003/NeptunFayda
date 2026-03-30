@@ -1266,7 +1266,7 @@ const UserProfile = () => {
                         required
                       />
                     </div>
-                    <div className={`${styles.inputContainer}`}>
+                    <div className={`${styles.inputContainer}`} >
                       <CustomFormInput
                         id="email"
                         name="email"

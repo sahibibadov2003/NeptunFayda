@@ -19,56 +19,21 @@
     }
   }
 } 
-@media (max-width: 402px) {
+@media (max-width: 441px) {
   .container {
     border-radius: 0;
+  }
+}
+.form input {
+  width: 100%; // normalda tam genişlik
+}
+
+@media (max-width: 441px) {
+  .form input {
+    width: 380px !important;
   }
 }
 
 
 
 
-// .container {
-//   background-color: white;
-//   border-radius: 12px;
-//   border: 1px solid #eaecf0;
-
-//   .form {
-//     display: flex;
-//     flex-wrap: wrap;
-//     justify-content: space-between;
-//     width: 100%;
-//     padding: 24px;
-//     gap: 24px;
-//     border-top: 1px solid #eaecf0;
-
-//     label {
-//       font-size: 14px;
-//       font-weight: 500;
-//       color: #344054;
-//       display: block;
-//       margin-bottom: 6px;
-//     }
-//   }
-// }
-
-// .mobileModal {
-//   @media (max-width: 402px) {
-//     position: fixed;
-//     bottom: -100%;
-//     left: 0;
-//     width: 100%;
-//     background-color: white;
-//     border-top-left-radius: 12px;
-//     border-top-right-radius: 12px;
-//     box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
-//     animation: slideUp 0.4s ease forwards;
-//     z-index: 9999;
-//   }
-// }
-
-// @keyframes slideUp {
-//   to {
-//     bottom: 0;
-//   }
-// }

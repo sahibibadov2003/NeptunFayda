@@ -137,7 +137,7 @@
 //     }
 //   }
 
-//   @media (max-width: 402px) {
+//   @media (max-width: 441px) {
 //     position: fixed;
 //     top: 0;
 //     left: 0;
@@ -163,7 +163,7 @@
 // }
 
 // .mobileOpen {
-//   @media (max-width: 402px) {
+//   @media (max-width: 441px) {
 //     transform: translateX(0);
 //     background-color: #800000;
 //   }
@@ -173,7 +173,7 @@
 //   display: none;
 //   margin-top: 20px;
 
-//   @media (max-width: 402px) {
+//   @media (max-width: 441px) {
 //     display: block;
 //     position: absolute;
 //     top: 14px;
@@ -261,7 +261,7 @@
     }
   }
 
-  @media (max-width: 402px) {
+  @media (max-width: 441px) {
     position: fixed;
     top: 0;
     left: 0;
@@ -286,7 +286,7 @@
 }
 
 .mobileOpen {
-  @media (max-width: 402px) {
+  @media (max-width: 441px) {
     transform: translateX(0);
     background-color: #800000;
   }
@@ -296,7 +296,7 @@
   display: none;
   margin-top: 20px;
 
-  @media (max-width: 402px) {
+  @media (max-width: 441px) {
     display: block;
     position: absolute;
     top: 14px;

@@ -683,6 +683,7 @@ const Admins = () => {
 
   const getData = async (url) => {
     let urlToSend = url || "pageNumber=1&pageSize=10";
+    
 
     try {
       setLoading(true);
@@ -1018,24 +1019,7 @@ const Admins = () => {
                 <span className={styles.label}>İstifadəçi Qrupu</span>
                 <span className={styles.value}>{displayRole(item.role)}</span>
               </div>
-              {/* <div className={styles.infoRow}>
-                <span className={styles.label}>Status</span>
-                <span
-                  className={`${styles.status} ${item.status ? styles.active : styles.deactive
-                    }`}
-                  onClick={() => changeStatus(item)}
-                >
-                     <span
-                style={{
-                  backgroundColor: item.status ? "#17b26a" : "#f04438",
-                  width: "6px",
-                  height: "6px",
-                  borderRadius: "3px",
-                }}
-              />
-                  {item.status ? "Aktiv" : "Deaktiv"}
-                </span>
-              </div> */}
+            
 
               <div className={styles.infoRow}>
                 <span className={styles.label}>Status</span>

@@ -1,130 +1,72 @@
 
-// import styles from "./style.module.scss";
 
-// const CustomFormInput = ({
-//   required,
-//   name,
-//   label,
-//   value,
-//   inputProps = {},
-//   onChange = () => {},
-//   errorMessage = "",
-//   infoMessage = "",
-//   error = false,
-//   disabled,
-//   type = "text",
-//   placeholder = "",
-//   width,
-//   height,
-//   onKeyDown
-// }) => {
-//   let inputClass = "";
+  // import React, { forwardRef } from "react";
+  // import styles from "./style.module.scss";
+  // import { useTranslation } from "react-i18next"; // Əlavə etdik
 
-//   if (error) {
-//     inputClass = "error";
-//   } else if (value) {
-//     inputClass = "active";
-//   }
+  // const CustomFormInput = forwardRef(({
+  //   required,
+  //   name,
+  //   label,
+  //   value,
+  //   inputProps = {},
+  //   onChange = () => {},
+  //   errorMessage = "", // Bu artıq translation key olacaq
+  //   infoMessage = "", 
+  //   error = false,
+  //   disabled,
+  //   type = "text",
+  //   placeholder = "",
+  //   width,
+  //   height,
+  //   onKeyDown
+  // }, ref) => {
+  //   const { t } = useTranslation(); // Tərcümə funksiyasını əldə etdik
+    
+  //   let inputClass = "";
 
-//   return (
-//     <div className={styles.wrapper} style={{ width, height }}>
-//       {label && (
-//         <label htmlFor={name}>
-//           {label}
-//           {required ? <span>*</span> : ""}
-//         </label>
-//       )}
-//       <input
-//         className={styles[inputClass]}
-//         type={type}
-//         id={name}
-//         name={name}
-//         value={value}
-//         onChange={onChange}
-//         disabled={disabled}
-//         onKeyDown={onKeyDown}
-//         placeholder={placeholder}
-//          {...inputProps} 
-//       />
-//       {error ? (
-//         <i className={styles.error_message}>{errorMessage}</i>
-//       ) : (
-//         <i className={styles.info}>{infoMessage}</i>
-//       )}
-//     </div>
-//   );
-// };
+  //   if (error) {
+  //     inputClass = "error";
+  //   } else if (value) {
+  //     inputClass = "active";
+  //   }
 
-// export default CustomFormInput;
+  //   return (
+  //     <div className={styles.wrapper} style={{ width, height }}>
+  //       {label && (
+  //         <label htmlFor={name}>
+  //           {t(label)} {/* Label-i də tərcümə etmək üçün */}
+  //           {required ? <span>*</span> : ""}
+  //         </label>
+  //       )}
+  //       <input
+  //         ref={ref}
+  //         className={styles[inputClass]}
+  //         type={type}
+  //         id={name}
+  //         name={name}
+  //         value={value}
+  //         onChange={onChange}
+  //         disabled={disabled}
+  //         onKeyDown={onKeyDown}
+  //         placeholder={t(placeholder)}
+  //         {...inputProps}
+  //       />
+  //       {error ? (
+  //         <i className={styles.error_message}>{t(errorMessage)}</i> 
+  //       ) : (
+  //         <i className={styles.info}>{t(infoMessage)}</i> 
+  //       )}
+  //     </div>
+  //   );
+  // });
 
+  // export default CustomFormInput;
 
-// baglamisam logo id de 
-
-
-
-// import React, { forwardRef } from "react";
-// import styles from "./style.module.scss";
-
-// const CustomFormInput = forwardRef(({
-//   required,
-//   name,
-//   label,
-//   value,
-//   inputProps = {},
-//   onChange = () => {},
-//   errorMessage = "",
-//   infoMessage = "",
-//   error = false,
-//   disabled,
-//   type = "text",
-//   placeholder = "",
-//   width,
-//   height,
-//   onKeyDown
-// }, ref) => {
-//   let inputClass = "";
-
-//   if (error) {
-//     inputClass = "error";
-//   } else if (value) {
-//     inputClass = "active";
-//   }
-
-//   return (
-//     <div className={styles.wrapper} style={{ width, height }}>
-//       {label && (
-//         <label htmlFor={name}>
-//           {label}
-//           {required ? <span>*</span> : ""}
-//         </label>
-//       )}
-//       <input
-//         ref={ref}
-//         className={styles[inputClass]}
-//         type={type}
-//         id={name}
-//         name={name}
-//         value={value}
-//         onChange={onChange}
-//         disabled={disabled}
-//         onKeyDown={onKeyDown}
-//         placeholder={placeholder}
-//         {...inputProps}
-//       />
-//       {error ? (
-//         <i className={styles.error_message}>{errorMessage}</i>
-//       ) : (
-//         <i className={styles.info}>{infoMessage}</i>
-//       )}
-//     </div>
-//   );
-// });
-
-// export default CustomFormInput;
-
-import React, { forwardRef } from "react";
+  import React, { forwardRef, useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import styles from "./style.module.scss";
-import { useTranslation } from "react-i18next"; // Əlavə etdik
+import { useTranslation } from "react-i18next";
 
 const CustomFormInput = forwardRef(({
   required,
@@ -133,7 +75,7 @@ const CustomFormInput = forwardRef(({
   value,
   inputProps = {},
   onChange = () => {},
-  errorMessage = "", // Bu artıq translation key olacaq
+  errorMessage = "",
   infoMessage = "",
   error = false,
   disabled,
@@ -143,21 +85,38 @@ const CustomFormInput = forwardRef(({
   height,
   onKeyDown
 }, ref) => {
-  const { t } = useTranslation(); // Tərcümə funksiyasını əldə etdik
-  
-  let inputClass = "";
+  const { t } = useTranslation();
+  const location = useLocation();
 
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 441);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 441);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const isUserProfilePage = location.pathname === "/admn/userprofile";
+
+  let inputClass = "";
   if (error) {
     inputClass = "error";
   } else if (value) {
     inputClass = "active";
   }
 
+  // 🔹 Yalnız userprofile səhifəsində və 441px və aşağıda 370px olsun
+  const dynamicWidth =
+    isUserProfilePage && isMobile ? "370px" : width || "100%";
+
   return (
-    <div className={styles.wrapper} style={{ width, height }}>
+    <div
+      className={styles.wrapper}
+      style={{ width: dynamicWidth, height }}
+    >
       {label && (
         <label htmlFor={name}>
-          {t(label)} {/* Label-i də tərcümə etmək üçün */}
+          {t(label)}
           {required ? <span>*</span> : ""}
         </label>
       )}
@@ -175,9 +134,9 @@ const CustomFormInput = forwardRef(({
         {...inputProps}
       />
       {error ? (
-        <i className={styles.error_message}>{t(errorMessage)}</i> 
+        <i className={styles.error_message}>{t(errorMessage)}</i>
       ) : (
-        <i className={styles.info}>{t(infoMessage)}</i> 
+        <i className={styles.info}>{t(infoMessage)}</i>
       )}
     </div>
   );

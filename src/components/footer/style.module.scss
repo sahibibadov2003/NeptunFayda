@@ -55,7 +55,7 @@
       text-decoration: none;
     }
 
-    @media (max-width: 402px) {
+    @media (max-width: 441px) {
       flex-direction: column;
       gap: 8px; 
       align-items: flex-start;
@@ -70,12 +70,12 @@
 }
 .spanfooter {
 
-  @media (max-width: 402px) {
+  @media (max-width: 441px) {
     span {
-      display: none; 
+      display: block; 
     }
     img{
-      display: none;
+      display: block;
     }
     
     a {

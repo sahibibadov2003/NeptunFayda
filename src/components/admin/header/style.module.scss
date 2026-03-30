@@ -78,7 +78,7 @@
     font-size: 24px;
     cursor: pointer;
 
-    @media (max-width: 402px) {
+    @media (max-width: 441px) {
       display: block;
       margin-right: -5px;
       margin-top: 5px;
@@ -88,7 +88,7 @@
   .logo {
     display: none;
 
-    @media (max-width: 402px) {
+    @media (max-width: 441px) {
       display: block;
       height: 28px;
     }
@@ -105,9 +105,10 @@
     align-items: center;
     color: #ff8300;
     cursor: pointer;
-    @media (max-width:402px) {
+
+    @media (max-width:441px) {
       width: 36px;
-      height: 36px; 
+      height: 36px;
     }
   }
 }
@@ -150,13 +151,15 @@
     font-size: 18px;
   }
 }
-.tion{
+
+.tion {
   display: flex;
   justify-content: space-between;
   gap: 20px;
   align-items: center;
   height: 72px;
-  @media (max-width:402px) {
+
+  @media (max-width:441px) {
     height: 45px;
   }
 }

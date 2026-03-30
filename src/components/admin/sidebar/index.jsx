@@ -55,10 +55,10 @@ const Sidebar = ({showSidebar, onClose}) => {
         location.pathname === "/admn/userprofile" ? "overflowUserPage" : ""
       }`}
     >
-      {/* <img src="/logo.png" alt="Logo" /> */}
+      {/*<img src="/logo.png" alt="Logo" /> */}
       <div className={styles.logoClose}>
         <div className={styles.mobileCloseIcon} onClick={onClose}>
-          <img src="../public/close.svg" alt="Close" />
+          <img src="/close.svg" alt="Close" />
         </div>
         <div className={styles.sidebarLogo}>
           <img className={styles.imagesidebar} src="/logo.png" alt="Logo" />
@@ -84,8 +84,3 @@ const Sidebar = ({showSidebar, onClose}) => {
 };
 
 export default Sidebar;
-
-
-
-
-

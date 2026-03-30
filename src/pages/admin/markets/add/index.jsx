@@ -1,3 +1,6 @@
+
+
+
 /* eslint-disable react-hooks/exhaustive-deps */
 import styles from "./style.module.scss";
 import FormHeader from "../../../../components/admin/form-header";
@@ -25,6 +28,15 @@ const AddMarket = () => {
     longitude: false,
     latitude: false,
   });
+
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 441);
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth <= 441);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const inputWidth = isMobile ? "374px" : "48%";
 
   useEffect(() => {
     if (id) getMarket(id);
@@ -120,21 +132,21 @@ const AddMarket = () => {
             onChange={handleChangeFormInputValue}
             label={"Filial"}
             name={"name"}
+            width="100%"
           />
           <CustomFormInput
             value={formInputs.longitude}
             onChange={handleChangeFormInputValue}
             label={"Longitude"}
             name={"longitude"}
-            width={"48%"}
+            width={inputWidth}
           />
           <CustomFormInput
             value={formInputs.latitude}
             onChange={handleChangeFormInputValue}
             label={"Latitude"}
             name={"latitude"}
-            width={"48%"}
-            
+            width={inputWidth}
           />
           <FormFooter />
         </form>

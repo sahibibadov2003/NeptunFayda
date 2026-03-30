@@ -1,16 +1,75 @@
-@media (max-width: 402px) {
-    .marketsCard{
-        display: none;
-    }
-    .thMarkets{
-        display: none;
-    }
+// @media (max-width: 441px) {
+//     .marketsCard{
+//         display: none;
+//     }
+//     .thMarkets{
+//         display: none;
+//     }
+// }
+
+// .responsiveCard {
+//   display: none;
+
+//   @media (max-width: 441px) {
+//     display: flex;
+//     flex-direction: row;
+//     align-items: flex-start;
+//     justify-content: space-between;
+//     gap: 12px;
+//     background-color: white;
+//     padding: 16px;
+//     margin: 12px;
+//     border: 1px solid #d0d5dd;
+//     border-radius: 12px;
+//     width: 378px;
+//     height: auto; 
+//     margin-left: 21px;
+//   }
+// }
+
+// .inforWrapper {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 8px;
+//   flex: 1; 
+// }
+
+// .infoRow {
+//   display: flex;
+//   justify-content: space-between;
+//   font-size: 14px;
+
+//   .label {
+//     font-weight: 500;
+//     color: #555;
+//   }
+
+//   .value {
+//     color: #555;
+//   }
+// }
+
+// .actions {
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: center;
+//   gap: 16px;
+//   margin-left: 16px;
+// }
+
+@media (max-width: 441px) {
+  .marketsCard {
+    display: none;
+  }
+  .thMarkets {
+    display: none;
+  }
 }
 
 .responsiveCard {
   display: none;
 
-  @media (max-width: 402px) {
+  @media (max-width: 441px) {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
@@ -18,11 +77,12 @@
     gap: 12px;
     background-color: white;
     padding: 16px;
-    margin: 12px;
+    margin: 12px auto;       /* mərkəzləşdirildi */
     border: 1px solid #d0d5dd;
     border-radius: 12px;
-    width: 378px;
-    height: auto; 
+    width: 90%;              /* ekranın 90%-i */
+    max-width: 378px;        /* maksimum genişlik */
+    height: auto;
   }
 }
 

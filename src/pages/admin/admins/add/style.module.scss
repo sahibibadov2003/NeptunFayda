@@ -1,3 +1,109 @@
+// .container {
+//   background-color: white;
+//   border-radius: 12px;
+//   border: 1px solid #eaecf0;
+
+//   form {
+//     display: flex;
+//     flex-wrap: wrap;
+//     justify-content: space-between;
+//     width: 100%;
+//     padding: 24px;
+//     gap: 24px;
+//     border-top: 1px solid #eaecf0;
+//   }
+// }
+
+// .inputWrapper {
+//   position: relative;
+//   width: 48%;
+
+//   input {
+//     padding-right: 40px;
+//   }
+
+//   .eyeIcon {
+//     position: absolute;
+//     top: 50%;
+//     right: 12px;
+//     transform: translateY(-50%);
+//     width: 20px;
+//     height: 20px;
+//     cursor: pointer;
+//     z-index: 2;
+//     margin-top: 10px;
+//   }
+// }
+
+// .inputGroup {
+//   width: 48%;
+
+//   input,
+//   .MuiInputBase-root {
+//     transition: border 0.2s ease;
+//   }
+// }
+
+// .errorInput {
+
+//   input,
+//   .MuiInputBase-root {
+//     border: 1px solid #eb5757 !important;
+//   }
+// }
+
+// .activeInput {
+
+//   input,
+//   .MuiInputBase-root {
+//     border: 1px solid #ff8300 !important;
+//   }
+// }
+
+// .inputGroup {
+//   position: relative;
+  
+// }
+// @media (max-width: 441px) {
+//   .inputGroup {
+//     margin-left: 10px;
+//   }
+// }
+
+// .inputIcon {
+//   position: absolute;
+//   left: 90px;
+//   top: 63%;
+//   transform: translateY(-50%);
+//   width: 20px;
+//   height: 20px;
+//   cursor: pointer;
+// }
+
+// .inputWithIcon {
+//   padding-left: 32px !important;
+// }
+
+// .divCustom {
+//   margin-top: 21px;
+//   width: 100%;
+// }
+
+// @media (max-width: 441px) {
+//   .container {
+//     border-radius: 0;
+//     height: 750px;
+//   }
+
+//   .inputGroup {
+//     width: 354px;
+//   }
+
+//   .divCustom {
+//     margin-top: 21px;
+//     width: 62%;
+//   }
+// }
 .container {
   background-color: white;
   border-radius: 12px;
@@ -24,18 +130,18 @@
 
   .eyeIcon {
     position: absolute;
-    top: 50%;
+    top: 62%;
     right: 12px;
     transform: translateY(-50%);
     width: 20px;
     height: 20px;
     cursor: pointer;
     z-index: 2;
-    margin-top: 10px;
   }
 }
 
 .inputGroup {
+  position: relative;
   width: 48%;
 
   input,
@@ -58,14 +164,10 @@
   }
 }
 
-.inputGroup {
-  position: relative; 
-}
-
 .inputIcon {
   position: absolute;
-  left: 90px; 
-  top: 63%;
+  left: 90px;
+  top: 62%;
   transform: translateY(-50%);
   width: 20px;
   height: 20px;
@@ -73,16 +175,37 @@
 }
 
 .inputWithIcon {
-  padding-left: 32px !important; 
+  padding-left: 32px !important;
 }
-.divCustom{
+
+.divCustom {
   margin-top: 21px;
   width: 100%;
 }
 
-@media (max-width: 402px) {
+/* Mobile responsive */
+@media (max-width: 441px) {
   .container {
-    border-radius: 0;  
-    height: 750px;     
+    border-radius: 0;
+    height: auto;           
+    padding: 16px;          
+  }
+
+  .inputGroup {
+    width: 90%;            
+    max-width: 354px;       
+    margin: 0 auto;         
+  }
+
+  .divCustom {
+    width: 90%;             
+    max-width: 62%;         
+    margin: 12px auto 0 auto;
+  }
+  .inputIcon{
+     top: 62%;
+ 
   }
 }
+
+

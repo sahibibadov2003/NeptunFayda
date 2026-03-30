@@ -1,7 +1,9 @@
 
+
+
 // .wrapper {
 //   display: flex;
-//   // width: 100vw;
+//   width: 100vw;
 //   height: 100dvh;
 //   overflow: hidden;
 //   background-color: white;
@@ -31,9 +33,7 @@
 //   img {
 //     width: 100%;
 //     height: 100%;
-//     // object-fit: contain;
 //     object-position: center; 
-//     // display: block;
 //   }
 // }
 
@@ -56,13 +56,13 @@
 
 
 
+
 .wrapper {
   display: flex;
   width: 100vw;
   height: 100dvh;
   overflow: hidden;
   background-color: white;
-  
 
   > :nth-child(1) {
     width: 50%;
@@ -88,10 +88,25 @@
   img {
     width: 100%;
     height: 100%;
-    object-position: center; 
+    object-position: center;
+    object-fit: cover; // əlavə etdim ki, şəkil tam uyğun otursun
   }
 }
 
+/* Tablet və aşağı (iPad, iPhone Plus, Galaxy Fold və s.) */
+@media (max-width: 1024px) {
+  .wrapper {
+    > :nth-child(1) {
+      width: 60%;
+    }
+
+    .imageWrapper {
+      width: 40%;
+    }
+  }
+}
+
+/* Mobil cihazlar (iPhone 16 Pro Max, S24, iPhone 13 və s.) */
 @media (max-width: 768px) {
   .wrapper {
     flex-direction: column;
@@ -109,4 +124,13 @@
   }
 }
 
+/* Kiçik ekranlı telefonlar (iPhone SE, iPhone 8, Galaxy A seriyası və s.) */
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 0;
 
+    > :nth-child(1) {
+      padding: 12px 4%;
+    }
+  }
+}
